@@ -1,0 +1,5 @@
+{
+  "version": "1.3.0",
+  "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
+  "notes": "Compact BLU/RED single-line rows, cheater-join alerts, rep.pawenjoyer.fans integration, and Windows self-updater."
+}
