@@ -484,6 +484,58 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
+    select, .select {
+      color-scheme: dark;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 36px 9px 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa5be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 15px 15px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select:hover, .select:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent-border);
+    }
+    select:focus, .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    select option, .select option {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+    .theme-select-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .theme-swatch-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+    }
+    .theme-swatch-preview .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-block;
+    }
     .textarea {
       resize: vertical;
       min-height: 92px;
@@ -1664,7 +1716,21 @@ npx wrangler deploy</pre>
                 <p class="card-subtitle">Five CSS-variable themes saved directly in <span class="mono">localStorage</span>.</p>
               </div>
             </div>
-            <div class="theme-grid" id="theme-grid"></div>
+            <div class="theme-select-row">
+              <div style="flex:1;min-width:220px;max-width:340px;">
+                <label for="pref-theme-select" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Active Theme</label>
+                <select id="pref-theme-select" class="select">
+                  <option value="slate-indigo">Slate Indigo (Default)</option>
+                  <option value="steam-midnight">Steam Midnight</option>
+                  <option value="obsidian">Obsidian</option>
+                  <option value="tactical-emerald">Tactical Emerald</option>
+                  <option value="muted-plum">Muted Plum</option>
+                </select>
+              </div>
+              <div style="align-self:flex-end;">
+                <div class="theme-swatch-preview" id="theme-swatch-preview" aria-label="Theme color preview"></div>
+              </div>
+            </div>
           </div>
 
           <!-- Preferences -->
@@ -2330,28 +2396,22 @@ npx wrangler deploy</pre>
         const cd = document.getElementById('conn-download-url');
         if (cd && document.activeElement !== cd) cd.value = state.config.downloadUrl;
 
-        renderThemeGrid();
+        renderThemeSelector();
         updateListCountBadges();
         renderBulkParser();
       }
 
-      function renderThemeGrid() {
-        const grid = document.getElementById('theme-grid');
-        if (!grid) return;
-        grid.innerHTML = THEMES.map(function (t) {
-          const active = state.config.theme === t.id;
-          return (
-            '<button class="theme-swatch' + (active ? ' active' : '') + '" data-theme-pick="' + t.id + '" type="button" style="text-align:left;">' +
-            '<div class="swatch-dots">' +
-            t.swatches.map(function (hex) { return '<span class="swatch-dot" style="background:' + hex + ';"></span>'; }).join('') +
-            '</div>' +
-            '<div>' +
-            '<div style="font-size:13px;font-weight:600;color:var(--text-primary);">' + escapeHtml(t.name) + '</div>' +
-            '<div style="font-size:11.5px;color:var(--text-muted);">' + escapeHtml(t.desc) + '</div>' +
-            '</div>' +
-            '</button>'
-          );
-        }).join('');
+      function renderThemeSelector() {
+        const sel = document.getElementById('pref-theme-select');
+        if (sel) sel.value = state.config.theme || 'slate-indigo';
+        const preview = document.getElementById('theme-swatch-preview');
+        if (!preview) return;
+        const activeTheme = THEMES.find(function (t) { return t.id === (state.config.theme || 'slate-indigo'); }) || THEMES[0];
+        preview.innerHTML =
+          activeTheme.swatches.map(function (hex) {
+            return '<span class="dot" style="background:' + hex + ';"></span>';
+          }).join('') +
+          '<span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">' + escapeHtml(activeTheme.name) + '</span>';
       }
 
       /* ===================================================================
@@ -3190,6 +3250,65 @@ npx wrangler deploy</pre>
         return decodeURIComponent(escape(window.atob(base64)));
       }
 
+      function formatAccountAge(timecreated) {
+        if (!timecreated) return null;
+        const createdMs = Number(timecreated) * 1000;
+        if (!createdMs || isNaN(createdMs)) return null;
+        const diffDays = Math.max(0, Math.floor((Date.now() - createdMs) / 86400000));
+        if (diffDays >= 365) {
+          const yrs = Math.floor(diffDays / 365);
+          return yrs + (yrs === 1 ? ' yr old' : ' yrs old');
+        }
+        return diffDays + 'd old';
+      }
+
+      async function enrichAuthFromWorker(queryOrId, silent) {
+        const q = String(queryOrId || '').trim();
+        if (!q) return null;
+        const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+        if (!silent) toast('Fetching live Steam profile details...', 'info');
+        try {
+          const res = await fetch(base + '/api/lookup?input=' + encodeURIComponent(q), {
+            method: 'GET',
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          if (!payload || !payload.steamid64) throw new Error('Invalid lookup payload');
+
+          const summary = (payload.steam && payload.steam.summary) || {};
+          const bans = (payload.steam && payload.steam.bans) || {};
+          const resolvedName = summary.personaname || (state.auth && state.auth.personaname) || ('Steam_' + String(payload.steamid64).slice(-4));
+          const resolvedAvatar = isSafeHttpUrl(summary.avatarfull)
+            ? summary.avatarfull
+            : (isSafeHttpUrl(summary.avatarmedium)
+                ? summary.avatarmedium
+                : ((state.auth && state.auth.avatar) || makeMonogramAvatar(resolvedName, payload.steamid64)));
+          const hasBan = Boolean(bans.VACBanned || (bans.NumberOfGameBans > 0) || bans.CommunityBanned);
+          const ageLabel = formatAccountAge(summary.timecreated);
+
+          state.auth = {
+            steamid64: String(payload.steamid64),
+            personaname: resolvedName,
+            avatar: resolvedAvatar,
+            ageLabel: ageLabel,
+            banStatus: hasBan ? 'ban' : 'clean',
+            banLabel: hasBan
+              ? ((bans.NumberOfVACBans > 0 ? bans.NumberOfVACBans + ' VAC' : '') + (bans.NumberOfGameBans > 0 ? (bans.NumberOfVACBans > 0 ? ' / ' : '') + bans.NumberOfGameBans + ' Game' : '') || 'Banned')
+              : 'No Valve Bans',
+            profilePayload: payload,
+            updatedAt: new Date().toISOString()
+          };
+          saveJson(STORAGE_KEYS.auth, state.auth);
+          renderAuthUi();
+          if (!silent) toast('Linked Steam account: ' + resolvedName + '.', 'ok');
+          return state.auth;
+        } catch (err) {
+          if (!silent) toast('Could not fetch live Steam profile (' + (err.message || 'Worker unreachable') + '). Using basic linked ID.', 'warn');
+          return null;
+        }
+      }
+
       function parseAuthHash() {
         const hash = window.location.hash || '';
         if (!hash) return;
@@ -3199,13 +3318,20 @@ npx wrangler deploy</pre>
           try {
             const payload = JSON.parse(decodeBase64Url(authMatch[1]));
             if (payload && payload.steamid64) {
+              const sid = String(payload.steamid64);
+              const pname = payload.personaname || ('Steam_' + sid.slice(-4));
               state.auth = {
-                steamid64: String(payload.steamid64),
-                personaname: payload.personaname || ('Steam_' + String(payload.steamid64).slice(-4)),
-                avatar: isSafeHttpUrl(payload.avatar) ? payload.avatar : makeMonogramAvatar(payload.personaname || 'ST', payload.steamid64)
+                steamid64: sid,
+                personaname: pname,
+                avatar: isSafeHttpUrl(payload.avatar) ? payload.avatar : makeMonogramAvatar(pname, sid),
+                ageLabel: null,
+                banStatus: null,
+                banLabel: null,
+                updatedAt: new Date().toISOString()
               };
               saveJson(STORAGE_KEYS.auth, state.auth);
-              toast('Signed in with Steam as ' + state.auth.personaname + '.', 'ok');
+              toast('Signed in with Steam as ' + pname + '.', 'ok');
+              enrichAuthFromWorker(sid, true);
             }
           } catch (err) {
             toast('Could not parse Steam auth response.', 'danger');
@@ -3227,7 +3353,11 @@ npx wrangler deploy</pre>
         const badge = document.getElementById('auth-status-badge');
 
         if (state.auth && state.auth.steamid64) {
-          const av = isSafeHttpUrl(state.auth.avatar) ? state.auth.avatar : makeMonogramAvatar(state.auth.personaname, state.auth.steamid64);
+          const av = isSafeHttpUrl(state.auth.avatar)
+            ? state.auth.avatar
+            : (state.auth.avatar && state.auth.avatar.indexOf('data:image/svg+xml') === 0
+                ? state.auth.avatar
+                : makeMonogramAvatar(state.auth.personaname, state.auth.steamid64));
           if (navSlot) {
             navSlot.innerHTML =
               '<button class="user-chip" id="nav-user-chip" type="button" title="Signed in Steam account">' +
@@ -3241,24 +3371,42 @@ npx wrangler deploy</pre>
             badge.className = 'badge badge-ok';
           }
           if (settingsBody) {
+            const agePill = state.auth.ageLabel
+              ? '<span class="badge badge-info">' + escapeHtml(state.auth.ageLabel) + '</span>'
+              : '';
+            const banPill = state.auth.banLabel
+              ? '<span class="badge ' + (state.auth.banStatus === 'ban' ? 'badge-danger' : 'badge-ok') + '">' + escapeHtml(state.auth.banLabel) + '</span>'
+              : '';
             settingsBody.innerHTML =
               '<div class="card-elevated row-between">' +
               '<div class="row" style="gap:12px;">' +
-              '<img class="avatar-sm" style="width:48px;height:48px;" src="' + escapeHtml(av) + '" alt="" />' +
+              '<img class="avatar-sm" style="width:52px;height:52px;" src="' + escapeHtml(av) + '" alt="" />' +
               '<div>' +
-              '<div style="font-weight:700;font-size:15px;">' + escapeHtml(state.auth.personaname) + '</div>' +
-              '<div class="mono" style="font-size:12px;color:var(--text-muted);">' + escapeHtml(state.auth.steamid64) + '</div>' +
+              '<div style="font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              escapeHtml(state.auth.personaname) + ' ' + agePill + ' ' + banPill +
+              '</div>' +
+              '<div class="mono" style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + escapeHtml(state.auth.steamid64) + '</div>' +
               '</div>' +
               '</div>' +
               '<div class="row">' +
+              '<button class="btn btn-sm" id="auth-refresh-me-btn" type="button">Refresh Info</button>' +
               '<button class="btn btn-sm btn-primary" id="auth-inspect-me-btn" type="button">Inspect My Profile</button>' +
               '<button class="btn btn-sm btn-danger" id="auth-signout-btn" type="button">Sign Out</button>' +
               '</div>' +
               '</div>';
+            document.getElementById('auth-refresh-me-btn').addEventListener('click', function () {
+              enrichAuthFromWorker(state.auth.steamid64, false);
+            });
             document.getElementById('auth-inspect-me-btn').addEventListener('click', function () {
               switchTab('dashboard');
               document.getElementById('lookup-input').value = state.auth.steamid64;
-              performLookup(state.auth.steamid64);
+              if (state.auth.profilePayload && state.auth.profilePayload.steamid64 === state.auth.steamid64) {
+                state.currentProfile = state.auth.profilePayload;
+                renderBanner('Loaded cached profile for ' + state.auth.personaname + '.', 'ok');
+                renderDashboard();
+              } else {
+                performLookup(state.auth.steamid64);
+              }
             });
             document.getElementById('auth-signout-btn').addEventListener('click', function () {
               state.auth = null;
@@ -3284,28 +3432,44 @@ npx wrangler deploy</pre>
               '<span style="font-size:12px;color:var(--text-muted);">Redirects through paw-steamrep-worker OpenID endpoint.</span>' +
               '</div>' +
               '<div style="padding-top:12px;border-top:1px solid var(--border);">' +
-              '<label for="manual-link-input" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Manual SteamID64 / URL Linker Fallback</label>' +
+              '<label for="manual-link-input" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Manual SteamID64, ID2, ID3, Vanity Slug, or Profile URL</label>' +
               '<div class="row">' +
-              '<input id="manual-link-input" class="input mono" type="text" placeholder="76561197960287930 or steamcommunity.com/profiles/..." style="flex:1;min-width:240px;" />' +
-              '<button class="btn" id="manual-link-btn" type="button">Link Account</button>' +
+              '<input id="manual-link-input" class="input mono" type="text" placeholder="76561197960287930, gabelogannewell, or steamcommunity.com/id/..." style="flex:1;min-width:240px;" />' +
+              '<button class="btn btn-primary" id="manual-link-btn" type="button">Link Account</button>' +
               '</div>' +
               '</div>' +
               '</div>';
-            document.getElementById('manual-link-btn').addEventListener('click', function () {
+            document.getElementById('manual-link-btn').addEventListener('click', async function () {
+              const btn = document.getElementById('manual-link-btn');
               const val = document.getElementById('manual-link-input').value.trim();
-              const conv = convertSteamId(val);
-              if (!conv) {
-                toast('Enter a valid SteamID64, ID2, ID3, or full /profiles/ URL.', 'warn');
+              if (!val) {
+                toast('Enter a SteamID64, ID2, ID3, vanity slug, or profile URL.', 'warn');
                 return;
               }
-              state.auth = {
-                steamid64: conv.steamid64,
-                personaname: 'Linked_' + conv.steamid64.slice(-4),
-                avatar: makeMonogramAvatar('Linked User', conv.steamid64)
-              };
-              saveJson(STORAGE_KEYS.auth, state.auth);
-              renderAuthUi();
-              toast('Linked Steam account ' + conv.steamid64 + '.', 'ok');
+              btn.disabled = true;
+              const conv = convertSteamId(val);
+              if (conv) {
+                state.auth = {
+                  steamid64: conv.steamid64,
+                  personaname: 'Loading_' + conv.steamid64.slice(-4),
+                  avatar: makeMonogramAvatar('ST', conv.steamid64),
+                  ageLabel: null,
+                  banStatus: null,
+                  banLabel: null,
+                  updatedAt: new Date().toISOString()
+                };
+                saveJson(STORAGE_KEYS.auth, state.auth);
+                renderAuthUi();
+              }
+              const enriched = await enrichAuthFromWorker(val, false);
+              if (!enriched && !conv) {
+                toast('Could not resolve that vanity URL or ID while Worker is unreachable.', 'warn');
+              } else if (!enriched && conv && state.auth) {
+                state.auth.personaname = 'Linked_' + conv.steamid64.slice(-4);
+                saveJson(STORAGE_KEYS.auth, state.auth);
+                renderAuthUi();
+              }
+              btn.disabled = false;
             });
           }
         }
@@ -3498,11 +3662,9 @@ npx wrangler deploy</pre>
           });
         });
 
-        // Theme Picker
-        document.getElementById('theme-grid').addEventListener('click', function (ev) {
-          const card = ev.target.closest('[data-theme-pick]');
-          if (!card) return;
-          state.config.theme = card.getAttribute('data-theme-pick');
+        // Theme Dropdown Picker
+        document.getElementById('pref-theme-select').addEventListener('change', function (ev) {
+          state.config.theme = ev.target.value;
           saveJson(STORAGE_KEYS.config, state.config);
           applyConfig();
           toast('Theme updated.', 'ok');
@@ -3571,6 +3733,9 @@ npx wrangler deploy</pre>
         parseAuthHash();
         applyConfig();
         renderAuthUi();
+        if (state.auth && state.auth.steamid64 && !state.auth.banLabel) {
+          enrichAuthFromWorker(state.auth.steamid64, true);
+        }
         renderDashboard();
         renderPlayerList();
         bindEvents();
