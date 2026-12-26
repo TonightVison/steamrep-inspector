@@ -2815,19 +2815,27 @@ npx wrangler deploy</pre>
         renderBanner('Querying paw-steamrep-worker for "' + q + '"...', 'info');
 
         const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+        const lookupUrl = base + '/api/lookup?input=' + encodeURIComponent(q);
+        console.log('[SteamRep Inspector] performLookup start:', { query: q, url: lookupUrl });
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? window.setTimeout(function () { controller.abort(); }, 10000) : null;
         try {
-          const res = await fetch(base + '/api/lookup?input=' + encodeURIComponent(q), {
-            method: 'GET',
-            headers: { Accept: 'application/json' }
-          });
+          const fetchOpts = { method: 'GET', headers: { Accept: 'application/json' } };
+          if (controller) fetchOpts.signal = controller.signal;
+          const res = await fetch(lookupUrl, fetchOpts);
+          if (timeoutId) window.clearTimeout(timeoutId);
+          console.log('[SteamRep Inspector] performLookup HTTP status:', res.status);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const payload = await res.json();
+          console.log('[SteamRep Inspector] performLookup payload received:', { steamid64: payload && payload.steamid64, cached: payload && payload.cached });
           if (!payload || !payload.steamid64) throw new Error('Invalid lookup payload');
           state.currentProfile = payload;
           setWorkerPill('ok', 'Worker: Online');
           renderBanner('Live data loaded from paw-steamrep-worker' + (payload.cached ? ' (cached).' : '.'), 'ok');
           renderDashboard();
         } catch (err) {
+          if (timeoutId) window.clearTimeout(timeoutId);
+          console.warn('[SteamRep Inspector] performLookup failed, falling back to Demo:', err && err.message ? err.message : err);
           // Graceful fallback to Demo profile using parsed SteamID64 if present
           const converted = convertSteamId(q);
           const fallbackProfile = Object.assign({}, DEMO_PROFILES.unconfigured);
@@ -3729,6 +3737,24 @@ npx wrangler deploy</pre>
       /* ===================================================================
          INIT
          =================================================================== */
+      function extractAutoLookupParam() {
+        try {
+          const searchParams = new URLSearchParams(window.location.search || '');
+          const fromSearch = (searchParams.get('steamid') || searchParams.get('lookup') || searchParams.get('input') || searchParams.get('id') || '').trim();
+          if (fromSearch) return fromSearch;
+          const hash = window.location.hash || '';
+          const qIdx = hash.indexOf('?');
+          if (qIdx !== -1) {
+            const hashParams = new URLSearchParams(hash.slice(qIdx + 1));
+            const fromHash = (hashParams.get('steamid') || hashParams.get('lookup') || hashParams.get('input') || hashParams.get('id') || '').trim();
+            if (fromHash) return fromHash;
+          }
+        } catch (err) {
+          console.warn('[SteamRep Inspector] URLSearchParams parse error:', err);
+        }
+        return '';
+      }
+
       function init() {
         parseAuthHash();
         applyConfig();
@@ -3736,11 +3762,49 @@ npx wrangler deploy</pre>
         if (state.auth && state.auth.steamid64 && !state.auth.banLabel) {
           enrichAuthFromWorker(state.auth.steamid64, true);
         }
+        const autoQuery = extractAutoLookupParam();
+        console.log('[SteamRep Inspector] init:', { href: window.location.href, search: window.location.search, autoQuery: autoQuery });
+        if (autoQuery) {
+          const conv = convertSteamId(autoQuery);
+          const displayId = conv ? conv.steamid64 : autoQuery;
+          state.currentProfile = {
+            steamid64: displayId,
+            fetchedAt: new Date().toISOString(),
+            cached: false,
+            demo: false,
+            steam: {
+              summary: {
+                personaname: 'Looking up ' + displayId + '...',
+                avatarfull: makeMonogramAvatar('ST', displayId),
+                avatarmedium: makeMonogramAvatar('ST', displayId)
+              },
+              bans: {
+                VACBanned: false,
+                NumberOfVACBans: 0,
+                DaysSinceLastBan: 0,
+                NumberOfGameBans: 0,
+                CommunityBanned: false,
+                EconomyBan: 'none'
+              }
+            },
+            steamhistory: { status: 'unconfigured' },
+            leetify: { status: 'unconfigured' },
+            faceit: { status: 'unconfigured' },
+            links: {}
+          };
+        }
         renderDashboard();
         renderPlayerList();
         bindEvents();
         if (state.config.autoHealth) {
           checkWorkerHealth(false);
+        }
+        if (autoQuery) {
+          switchTab('dashboard');
+          const lookupInputEl = document.getElementById('lookup-input');
+          if (lookupInputEl) lookupInputEl.value = autoQuery;
+          renderBanner('Auto-lookup triggered for "' + autoQuery + '" via URL parameter...', 'info');
+          performLookup(autoQuery);
         }
       }
 
