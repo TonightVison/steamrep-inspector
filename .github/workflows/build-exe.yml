@@ -1,7 +1,5 @@
 
-build-exe.yml
 
-100%
 name: Build SteamCheckLive Windows EXE
 
 on:
