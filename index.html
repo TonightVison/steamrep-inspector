@@ -886,7 +886,7 @@
 
         <div class="space-y-1">
           <label class="font-medium text-slate-300">Cloudflare Worker URL</label>
-          <input id="setting-worker-url" type="url" placeholder="https://paw-steamrep-worker.yourname.workers.dev" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-700 focus:border-indigo-400 focus:outline-none font-mono-id text-white placeholder:text-slate-500" />
+          <input id="setting-worker-url" type="url" placeholder="https://paw-steamrep-worker.remmyremmmyxd.workers.dev" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-700 focus:border-indigo-400 focus:outline-none font-mono-id text-white placeholder:text-slate-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -905,27 +905,8 @@
           <input id="setting-desktop-url" type="url" placeholder="https://pawenjoyer.fans" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-800 text-white font-mono-id text-[11px]" />
         </div>
 
-        <div class="rounded-lg p-3 border border-amber-500/25 bg-amber-500/10 text-amber-100/90 text-[11px] leading-relaxed">
-          <strong>Security notice:</strong> Store production API keys as <em>Cloudflare Worker Secrets</em>. The optional pass-through fields below remain in browser <code class="font-mono-id">localStorage</code> and are intended only for personal testing.
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div class="space-y-1">
-            <label class="font-medium text-slate-300 text-[11px]">Steam Web API Key (optional)</label>
-            <input id="setting-key-steam" type="password" placeholder="Prefer Worker Secret" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-800 text-white font-mono-id text-[11px]" />
-          </div>
-          <div class="space-y-1">
-            <label class="font-medium text-slate-300 text-[11px]">SteamHistory Key (optional)</label>
-            <input id="setting-key-steamhistory" type="password" placeholder="Prefer Worker Secret" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-800 text-white font-mono-id text-[11px]" />
-          </div>
-          <div class="space-y-1">
-            <label class="font-medium text-slate-300 text-[11px]">Leetify API Key (optional)</label>
-            <input id="setting-key-leetify" type="password" placeholder="Prefer Worker Secret" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-800 text-white font-mono-id text-[11px]" />
-          </div>
-          <div class="space-y-1">
-            <label class="font-medium text-slate-300 text-[11px]">FACEIT API Key (optional)</label>
-            <input id="setting-key-faceit" type="password" placeholder="Prefer Worker Secret" class="w-full px-3 py-2 rounded-lg bg-[#0b0d12] border border-slate-800 text-white font-mono-id text-[11px]" />
-          </div>
+        <div class="rounded-lg p-3 border border-emerald-500/25 bg-emerald-500/10 text-emerald-100/90 text-[11px] leading-relaxed">
+          <strong>Security:</strong> No API keys are stored in this website. All provider secrets (<code class="font-mono-id">STEAM_API_KEY</code>, <code class="font-mono-id">STEAMHISTORY_API_KEY</code>, <code class="font-mono-id">LEETIFY_API_KEY</code>, <code class="font-mono-id">FACEIT_API_KEY</code>) live encrypted inside <code class="font-mono-id">paw-steamrep-worker</code> on Cloudflare.
         </div>
 
         <div id="worker-test-result" class="hidden rounded-lg p-2.5 text-[11px] font-mono-id"></div>
@@ -1532,15 +1513,11 @@ export default {
       localBans: [],
       bulkResults: [],
       settings: {
-        liveMode: false,
-        workerUrl: '',
+        liveMode: true,
+        workerUrl: 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev',
         mainSiteUrl: 'https://pawenjoyer.fans',
         supportUrl: 'https://pawenjoyer.fans/support',
-        desktopDownloadUrl: 'https://pawenjoyer.fans',
-        steamKey: '',
-        steamhistoryKey: '',
-        leetifyKey: '',
-        faceitKey: ''
+        desktopDownloadUrl: 'https://pawenjoyer.fans'
       },
       pendingDeleteId: null
     };
@@ -1838,6 +1815,10 @@ export default {
           sub: 'TF2 SourceBans++',
           status: p.tf2.steamHistoryStatus === 'ban'
             ? { text: 'Ban Found', cls: 'status-ban' }
+            : p.tf2.steamHistoryStatus === 'unconfigured'
+            ? { text: 'Not Configured', cls: 'status-mute' }
+            : p.tf2.steamHistoryStatus === 'error'
+            ? { text: 'Error', cls: 'status-warn' }
             : p.tf2.steamHistoryStatus === 'missing_key'
             ? { text: 'API Key Required', cls: 'status-warn' }
             : { text: 'Clean', cls: 'status-clean' }
@@ -1872,7 +1853,11 @@ export default {
         {
           name: 'Leetify API',
           sub: 'Aim / TTD / Rating',
-          status: p.cs2.leetifyStatus === 'missing_key'
+          status: p.cs2.leetifyStatus === 'unconfigured'
+            ? { text: 'Not Configured', cls: 'status-mute' }
+            : p.cs2.leetifyStatus === 'error'
+            ? { text: 'Error', cls: 'status-warn' }
+            : p.cs2.leetifyStatus === 'missing_key'
             ? { text: 'API Key Required', cls: 'status-warn' }
             : p.cs2.leetifyRating !== 'N/A'
             ? { text: 'Loaded', cls: 'status-info' }
@@ -1881,7 +1866,11 @@ export default {
         {
           name: 'FACEIT Data v4',
           sub: 'ELO & Verification',
-          status: p.cs2.faceitStatus === 'missing_key'
+          status: p.cs2.faceitStatus === 'unconfigured'
+            ? { text: 'Not Configured', cls: 'status-mute' }
+            : p.cs2.faceitStatus === 'error'
+            ? { text: 'Error', cls: 'status-warn' }
+            : p.cs2.faceitStatus === 'missing_key'
             ? { text: 'API Key Required', cls: 'status-warn' }
             : p.cs2.faceitLevel
             ? { text: `Level ${p.cs2.faceitLevel}`, cls: 'status-info' }
@@ -1968,8 +1957,8 @@ export default {
             <h3 class="font-semibold text-white text-sm flex items-center gap-2">
               <i data-lucide="history" class="w-4 h-4 text-amber-300"></i> SteamHistory
             </h3>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono-id ${p.tf2.steamHistoryStatus === 'ban' ? 'status-ban' : p.tf2.steamHistoryStatus === 'missing_key' ? 'status-warn' : 'status-clean'}">
-              ${p.tf2.steamHistoryStatus === 'ban' ? 'BAN FOUND' : p.tf2.steamHistoryStatus === 'missing_key' ? 'KEY REQ.' : 'CLEAN'}
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono-id ${p.tf2.steamHistoryStatus === 'ban' ? 'status-ban' : p.tf2.steamHistoryStatus === 'unconfigured' ? 'status-mute' : (p.tf2.steamHistoryStatus === 'missing_key' || p.tf2.steamHistoryStatus === 'error') ? 'status-warn' : 'status-clean'}">
+              ${p.tf2.steamHistoryStatus === 'ban' ? 'BAN FOUND' : p.tf2.steamHistoryStatus === 'unconfigured' ? 'NOT CONFIGURED' : p.tf2.steamHistoryStatus === 'error' ? 'ERROR' : p.tf2.steamHistoryStatus === 'missing_key' ? 'KEY REQ.' : 'CLEAN'}
             </span>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
@@ -2179,13 +2168,8 @@ export default {
         try {
           const base = state.settings.workerUrl.trim().replace(/\/+$/, '');
           const qVal = parsed.steamid64 || parsed.vanity;
-          const headers = {};
-          if (state.settings.steamKey) headers['X-Steam-Key'] = state.settings.steamKey;
-          if (state.settings.steamhistoryKey) headers['X-SteamHistory-Key'] = state.settings.steamhistoryKey;
-          if (state.settings.leetifyKey) headers['X-Leetify-Key'] = state.settings.leetifyKey;
-          if (state.settings.faceitKey) headers['X-Faceit-Key'] = state.settings.faceitKey;
 
-          const res = await fetch(`${base}/lookup?q=${encodeURIComponent(qVal)}`, { headers });
+          const res = await fetch(`${base}/api/lookup?input=${encodeURIComponent(qVal)}`);
           if (!res.ok) throw new Error(`Worker returned HTTP ${res.status}`);
           const data = await res.json();
           if (data.error) throw new Error(data.error);
@@ -2265,33 +2249,46 @@ export default {
     }
 
     function normalizeLiveResponse(data) {
-      const player = data.summary?.response?.players?.[0] || {};
-      const ban = data.bans?.players?.[0] || {};
+      const player = data.steam?.summary || data.summary?.response?.players?.[0] || {};
+      const ban = data.steam?.bans || data.bans?.players?.[0] || {};
       const createdTs = player.timecreated ? new Date(player.timecreated * 1000) : null;
       const ageYears = createdTs ? ((Date.now() - createdTs.getTime()) / (365.25 * 86400 * 1000)).toFixed(1) : '--';
       const hasBan = Boolean(ban.VACBanned || (ban.NumberOfGameBans || 0) > 0 || ban.CommunityBanned);
       const localHits = getLocalBanMatches(data.steamid64);
 
-      const leetifyData = !data.leetify?.skipped && !data.leetify?.error ? data.leetify : null;
-      const faceitData = !data.faceit?.skipped && !data.faceit?.error ? data.faceit : null;
-      const shData = !data.steamhistory?.skipped && !data.steamhistory?.error ? data.steamhistory : null;
+      const isUnconf = (obj) => !obj || obj.status === 'unconfigured' || obj.skipped === true;
+      const isErr = (obj) => obj && (obj.status === 'error' || Boolean(obj.error));
+
+      const shObj = data.steamhistory;
+      const shData = !isUnconf(shObj) && !isErr(shObj) ? shObj : null;
+      const shList = Array.isArray(shData?.response) ? shData.response : (Array.isArray(shData?.bans) ? shData.bans : []);
+      const shStatus = shData ? (shList.length > 0 ? 'ban' : 'clean') : (isUnconf(shObj) ? 'unconfigured' : 'error');
+
+      const leetObj = data.leetify;
+      const leetifyData = !isUnconf(leetObj) && !isErr(leetObj) ? leetObj : null;
+      const leetStatus = leetifyData ? 'loaded' : (isUnconf(leetObj) ? 'unconfigured' : 'error');
+
+      const faceitObj = data.faceit;
+      const faceitData = !isUnconf(faceitObj) && !isErr(faceitObj) ? faceitObj : null;
+      const faceitStatus = faceitData ? 'loaded' : (isUnconf(faceitObj) ? 'unconfigured' : 'error');
 
       return {
         key: 'live',
         isLive: true,
+        cached: Boolean(data.cached),
         steamid64: data.steamid64,
         persona: player.personaname || data.steamid64,
         vanity: '',
         avatarFull: player.avatarfull || '',
         avatarMedium: player.avatarmedium || player.avatar || '',
-        avatarTheme: hasBan || localHits.length ? 'ban' : 'indigo',
+        avatarTheme: hasBan || localHits.length || shStatus === 'ban' ? 'ban' : 'indigo',
         country: player.loccountrycode || '',
         createdAt: createdTs ? createdTs.toISOString().slice(0, 10) : 'Private',
         accountAgeYears: ageYears,
         level: '--',
-        trustScore: hasBan ? 15 : localHits.length ? 25 : 82,
-        riskLabel: hasBan ? 'Banned' : localHits.length ? 'Local Match' : 'Live Checked',
-        riskTier: hasBan || localHits.length ? 'ban' : 'clean',
+        trustScore: hasBan ? 15 : (localHits.length || shStatus === 'ban') ? 25 : 82,
+        riskLabel: hasBan ? 'Banned' : shStatus === 'ban' ? 'SourceBans Hit' : localHits.length ? 'Local Match' : 'Live Checked',
+        riskTier: hasBan || localHits.length || shStatus === 'ban' ? 'ban' : 'clean',
         valve: {
           vacBanned: Boolean(ban.VACBanned),
           vacCount: ban.NumberOfVACBans || 0,
@@ -2301,14 +2298,18 @@ export default {
           economyBan: ban.EconomyBan || 'none'
         },
         tf2: {
-          steamHistoryStatus: shData ? 'clean' : 'missing_key',
-          sourceBansCount: Array.isArray(shData?.response) ? shData.response.length : 0,
+          steamHistoryStatus: shStatus,
+          sourceBansCount: shList.length,
           commsBansCount: 0,
-          steamHistoryNote: shData ? 'Fetched from SteamHistory API.' : (data.steamhistory?.reason || 'Not configured on Worker.'),
+          steamHistoryNote: shData
+            ? (shList.length ? `${shList.length} SourceBans record(s) returned.` : 'Zero SourceBans records returned.')
+            : shStatus === 'unconfigured'
+            ? 'SteamHistory secret is not configured on this Worker.'
+            : 'SteamHistory returned an error for this lookup.',
           shadefallScore: 0,
           shadefallVersion: 'LINK',
           shadefallMatches: 0,
-          shadefallNote: 'Open Shadefall archive directly using the external button above.',
+          shadefallNote: 'Open Shadefall archive directly using the external link above.',
           tf2bdListed: localHits.some(h => h.game === 'TF2' || h.game === 'Both'),
           tf2bdAttributes: localHits.map(h => h.tag.toLowerCase())
         },
@@ -2317,23 +2318,23 @@ export default {
           csrepReports: 0,
           csrepAiFlagged: false,
           csrepNote: 'CSRep.gg API is gated — verify on csrep.gg.',
-          leetifyStatus: leetifyData ? 'loaded' : 'missing_key',
+          leetifyStatus: leetStatus,
           leetifyRating: leetifyData?.ranks?.leetify != null ? String((leetifyData.ranks.leetify * 100).toFixed(2)) : 'N/A',
           leetifyAim: leetifyData?.rating?.aim != null ? String(Math.round(leetifyData.rating.aim)) : 'N/A',
           leetifyHs: leetifyData?.stats?.accuracy_head != null ? `${Math.round(leetifyData.stats.accuracy_head * 100)}%` : 'N/A',
           leetifyTtd: leetifyData?.stats?.reaction_time_ms != null ? `${Math.round(leetifyData.stats.reaction_time_ms)} ms` : 'N/A',
           leetifyKd: '--',
           premierRank: leetifyData?.ranks?.premier != null ? String(leetifyData.ranks.premier) : '--',
-          faceitStatus: faceitData ? 'loaded' : 'missing_key',
+          faceitStatus: faceitStatus,
           faceitLevel: faceitData?.games?.cs2?.skill_level || null,
           faceitElo: faceitData?.games?.cs2?.faceit_elo || null,
           faceitMatches: 0,
           faceitVerified: Boolean(faceitData?.verified)
         },
         aliases: [player.personaname || data.steamid64],
-        notes: 'Live response returned from your configured Cloudflare Worker proxy.',
+        notes: `Live response returned from paw-steamrep-worker${data.cached ? ' (KV cache hit)' : ''}.`,
         timeline: [
-          { date: new Date().toISOString().slice(0, 10), source: 'Worker Proxy', type: hasBan ? 'ban' : 'clean', title: 'Live Lookup Completed', detail: `Fetched at ${data.fetchedAt}` }
+          { date: new Date().toISOString().slice(0, 10), source: 'paw-steamrep-worker', type: hasBan || shStatus === 'ban' ? 'ban' : 'clean', title: `Live Lookup Completed${data.cached ? ' (Cached)' : ''}`, detail: `Fetched at ${data.fetchedAt}` }
         ]
       };
     }
@@ -3050,10 +3051,6 @@ export default {
       document.getElementById('setting-main-site-url').value = state.settings.mainSiteUrl || 'https://pawenjoyer.fans';
       document.getElementById('setting-support-url').value = state.settings.supportUrl || 'https://pawenjoyer.fans/support';
       document.getElementById('setting-desktop-url').value = state.settings.desktopDownloadUrl || 'https://pawenjoyer.fans';
-      document.getElementById('setting-key-steam').value = state.settings.steamKey || '';
-      document.getElementById('setting-key-steamhistory').value = state.settings.steamhistoryKey || '';
-      document.getElementById('setting-key-leetify').value = state.settings.leetifyKey || '';
-      document.getElementById('setting-key-faceit').value = state.settings.faceitKey || '';
       document.getElementById('worker-test-result').classList.add('hidden');
       openModal('settings-modal');
     }
@@ -3075,7 +3072,8 @@ export default {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         box.className = 'rounded-lg p-2.5 text-[11px] font-mono-id status-clean';
-        box.textContent = `Connected. Secrets configured: Steam=${json.configured?.steam}, SteamHistory=${json.configured?.steamhistory}, Leetify=${json.configured?.leetify}, FACEIT=${json.configured?.faceit}`;
+        const src = json.sources || json.configured || {};
+        box.textContent = `Connected (${json.service || 'worker'}). Sources: Steam=${Boolean(src.steam)}, SteamHistory=${Boolean(src.steamhistory)}, Leetify=${Boolean(src.leetify)}, FACEIT=${Boolean(src.faceit)}`;
       } catch (err) {
         box.className = 'rounded-lg p-2.5 text-[11px] font-mono-id status-ban';
         box.textContent = `Connection failed: ${err.message}. Verify URL and CORS headers.`;
@@ -3087,7 +3085,12 @@ export default {
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       const savedSettings = loadStorage(STORAGE_SETTINGS_KEY, null);
-      if (savedSettings) state.settings = { ...state.settings, ...savedSettings };
+      if (savedSettings) {
+        state.settings = { ...state.settings, ...savedSettings };
+        if (!state.settings.workerUrl) {
+          state.settings.workerUrl = 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
+        }
+      }
 
       const savedBans = loadStorage(STORAGE_BANS_KEY, null);
       state.localBans = Array.isArray(savedBans) ? savedBans : JSON.parse(JSON.stringify(DEFAULT_LOCAL_BANS));
@@ -3133,11 +3136,7 @@ export default {
           workerUrl: document.getElementById('setting-worker-url').value.trim(),
           mainSiteUrl: document.getElementById('setting-main-site-url').value.trim() || 'https://pawenjoyer.fans',
           supportUrl: document.getElementById('setting-support-url').value.trim() || 'https://pawenjoyer.fans/support',
-          desktopDownloadUrl: document.getElementById('setting-desktop-url').value.trim() || 'https://pawenjoyer.fans',
-          steamKey: document.getElementById('setting-key-steam').value.trim(),
-          steamhistoryKey: document.getElementById('setting-key-steamhistory').value.trim(),
-          leetifyKey: document.getElementById('setting-key-leetify').value.trim(),
-          faceitKey: document.getElementById('setting-key-faceit').value.trim()
+          desktopDownloadUrl: document.getElementById('setting-desktop-url').value.trim() || 'https://pawenjoyer.fans' 
         };
         saveStorage(STORAGE_SETTINGS_KEY, state.settings);
         closeModal('settings-modal');
