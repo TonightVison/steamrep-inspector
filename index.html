@@ -1327,11 +1327,12 @@ index.html
                 <h1 style="margin:0;font-size:18px;font-weight:700;">SteamCheck Live — Desktop Companion</h1>
                 <p class="card-subtitle">Real-time console log watcher for TF2 and CS2 lobbies. Tails <span class="mono">console.log</span> and syncs JSON lists directly with this dashboard.</p>
               </div>
-              <a class="btn btn-primary" id="desktop-download-link" href="https://rep.pawenjoyer.fans/releases/steamcheck-live-latest" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary" id="desktop-download-link" href="https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe" target="_blank" rel="noopener noreferrer">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download Release Placeholder
+                Download SteamCheck Live (v1.8.1)
               </a>
             </div>
+            <p style="font-size:12px;color:var(--text-secondary);margin:10px 0 0;">Windows SmartScreen may show &quot;More info -&gt; Run anyway&quot; on first launch because the exe is not code-signed. <a href="https://github.com/TonightVison/steamrep-inspector/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hover);">View GitHub Releases</a></p>
             <div class="row" style="margin-top:14px;">
               <label for="desktop-url-inline" style="font-size:12px;color:var(--text-secondary);white-space:nowrap;">Editable Release URL:</label>
               <input id="desktop-url-inline" class="input mono" type="url" style="flex:1;min-width:240px;" />
@@ -1625,10 +1626,9 @@ index.html
             <div id="support-expiry-notice" style="font-size:12px;color:var(--accent-hover);margin-top:14px;display:none;"></div>
             <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px;">
               <button class="btn" type="button" data-copy-auth-sid id="support-copy-sid-btn" style="display:none;">Copy My SteamID64</button>
-              <a class="btn btn-primary" data-support-link href="https://pawenjoyer.fans/support" target="_blank" rel="noopener noreferrer">
-                Open pawenjoyer.fans/support
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
+              <button class="btn btn-primary" type="button" data-open-discord-support>
+                Contact Support (Discord)
+              </button>
               <a class="btn" data-mainsite-link href="https://pawenjoyer.fans" target="_blank" rel="noopener noreferrer">
                 Return to pawenjoyer.fans
               </a>
@@ -1819,7 +1819,7 @@ npx wrangler deploy</pre>
           SteamRep Inspector · Hosted for <a data-mainsite-link href="https://pawenjoyer.fans" target="_blank" rel="noopener noreferrer">pawenjoyer.fans</a> (<span class="mono">rep.pawenjoyer.fans</span>)
         </div>
         <div class="row">
-          <a data-support-link href="https://pawenjoyer.fans/support" target="_blank" rel="noopener noreferrer">Support</a>
+          <a href="#support-discord" data-open-discord-support>Support</a>
           <span>·</span>
           <a href="#docs" data-go-tab="docs">Worker Docs</a>
           <span>·</span>
@@ -1827,6 +1827,24 @@ npx wrangler deploy</pre>
         </div>
       </div>
     </footer>
+  </div>
+  <!-- MODAL: DISCORD SUPPORT -->
+  <div class="modal-backdrop" id="discord-support-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="discord-support-title" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 id="discord-support-title" class="card-title" style="margin:0;">Support</h3>
+        <button class="btn btn-sm" id="discord-support-close-x" type="button" aria-label="Close">Close</button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:20px 18px;">
+        <p style="margin:0 0 10px;font-size:13px;color:var(--text-secondary);">Reach out on Discord:</p>
+        <div class="mono" id="discord-support-username" style="font-size:20px;font-weight:700;letter-spacing:0.3px;padding:10px 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elevated);color:var(--text-primary);user-select:all;">l0_0lmii</div>
+        <div id="discord-support-copy-status" style="min-height:18px;margin-top:8px;font-size:12px;color:var(--ok);"></div>
+        <div class="row" style="justify-content:center;gap:8px;margin-top:14px;">
+          <button class="btn btn-primary" id="discord-support-copy-btn" type="button">Copy Username</button>
+          <button class="btn" id="discord-support-close-btn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
   <!-- MODAL: ADD / EDIT PLAYER -->
   <div class="modal-backdrop" id="player-modal">
@@ -1898,7 +1916,7 @@ npx wrangler deploy</pre>
         workerUrl: 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev',
         mainSiteUrl: 'https://pawenjoyer.fans',
         supportUrl: 'https://pawenjoyer.fans/support',
-        downloadUrl: 'https://rep.pawenjoyer.fans/releases/steamcheck-live-latest',
+        downloadUrl: 'https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe',
         theme: 'slate-indigo',
         defaultGame: 'combined',
         density: 'comfortable',
@@ -2305,7 +2323,8 @@ npx wrangler deploy</pre>
         // Sync outbound brand links
         const mainUrl = normalizeBaseUrl(state.config.mainSiteUrl, DEFAULT_CONFIG.mainSiteUrl);
         const supportUrl = normalizeBaseUrl(state.config.supportUrl, DEFAULT_CONFIG.supportUrl);
-        const downloadUrl = normalizeBaseUrl(state.config.downloadUrl, DEFAULT_CONFIG.downloadUrl);
+        const rawDl = String(state.config.downloadUrl || '');
+      const downloadUrl = (!rawDl || rawDl.includes('rep.pawenjoyer.fans/releases/steamcheck-live-latest')) ? DEFAULT_CONFIG.downloadUrl : normalizeBaseUrl(rawDl, DEFAULT_CONFIG.downloadUrl);
         document.querySelectorAll('[data-mainsite-link]').forEach(function (el) { el.setAttribute('href', mainUrl); });
         document.querySelectorAll('[data-support-link]').forEach(function (el) { el.setAttribute('href', supportUrl); });
         const dlLink = document.getElementById('desktop-download-link');
@@ -3941,7 +3960,69 @@ npx wrangler deploy</pre>
         init();
       }
     })();
-  </script>
+  
+  (function initDiscordSupportModal() {
+    var modal = document.getElementById('discord-support-modal');
+    if (!modal) return;
+    var copyBtn = document.getElementById('discord-support-copy-btn');
+    var copyStatus = document.getElementById('discord-support-copy-status');
+    var closeBtn = document.getElementById('discord-support-close-btn');
+    var closeX = document.getElementById('discord-support-close-x');
+    var username = 'l0_0lmii';
+    var copyTimer = null;
+    function openSupportModal(e) {
+      if (e) e.preventDefault();
+      if (copyStatus) copyStatus.textContent = '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeSupportModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    document.querySelectorAll('[data-open-discord-support], [data-support-link]').forEach(function (el) {
+      el.addEventListener('click', openSupportModal);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeSupportModal);
+    if (closeX) closeX.addEventListener('click', closeSupportModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeSupportModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeSupportModal();
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var done = function () {
+          if (copyStatus) copyStatus.textContent = 'Copied!';
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            if (copyStatus) copyStatus.textContent = '';
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(username).then(done).catch(function () {
+            var ta = document.createElement('textarea');
+            ta.value = username;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = username;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>
 Displaying index.html.
