@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en" data-theme="slate-indigo" data-density="comfortable">
 <head>
@@ -4068,25 +4065,30 @@ npx wrangler deploy</pre>
     var ownerId = '76561198658992458';
     var feedsState = [];
     var githubConfigured = false;
-    function isOwner() {
+    function readStoredAuth() {
       try {
-        return Boolean(typeof state !== 'undefined' && state.auth && String(state.auth.steamid64 || '').trim() === ownerId);
+        var raw = localStorage.getItem('paw_steamrep_auth_v1');
+        return raw ? JSON.parse(raw) : null;
       } catch (_) {
-        return false;
+        return null;
       }
+    }
+    function isOwner() {
+      var a = readStoredAuth();
+      return Boolean(a && String(a.steamid64 || a.steamid || '').trim() === ownerId);
     }
     function workerBase() {
       try {
-        return normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
-      } catch (_) {
-        return 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
-      }
+        var raw = localStorage.getItem('paw_steamrep_config_v1');
+        var cfg = raw ? JSON.parse(raw) : null;
+        if (cfg && cfg.workerUrl) return String(cfg.workerUrl).trim().replace(/\/+$/, '');
+      } catch (_) {}
+      return 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
     }
     function authHeaders() {
       var h = { 'Content-Type': 'application/json', Accept: 'application/json' };
-      try {
-        if (state.auth && state.auth.token) h.Authorization = 'Bearer ' + state.auth.token;
-      } catch (_) {}
+      var a = readStoredAuth();
+      if (a && a.token) h.Authorization = 'Bearer ' + a.token;
       return h;
     }
     function setStatus(msg, isErr) {
@@ -4159,6 +4161,10 @@ npx wrangler deploy</pre>
       }
     }
     window.__loadAdminFeeds = loadFeeds;
+    if (isOwner()) {
+      window.__adminFeedsLoadedOnce = true;
+      loadFeeds();
+    }
     document.addEventListener('change', function (e) {
       var cb = e.target && e.target.closest ? e.target.closest('[data-feed-toggle]') : null;
       if (!cb || !isOwner()) return;
@@ -4289,10 +4295,11 @@ npx wrangler deploy</pre>
     }
     function workerBase() {
       try {
-        return normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
-      } catch (_) {
-        return 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
-      }
+        var raw = localStorage.getItem('paw_steamrep_config_v1');
+        var cfg = raw ? JSON.parse(raw) : null;
+        if (cfg && cfg.workerUrl) return String(cfg.workerUrl).trim().replace(/\/+$/, '');
+      } catch (_) {}
+      return 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
     }
     function render(data) {
       var el = document.getElementById('community-feeds-result');
