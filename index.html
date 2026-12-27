@@ -1184,6 +1184,7 @@ index.html
           </div>
           <!-- Status Banner -->
           <div id="lookup-banner" style="display:none;"></div>
+          <div id="community-feeds-result" style="display:none;margin-top:10px;"></div>
           <!-- Profile Hero Card -->
           <div class="card" id="profile-hero-card"></div>
           <!-- Valve Bans Strip -->
@@ -1593,6 +1594,29 @@ index.html
             </div>
             <div id="report-queue-list" style="display:flex;flex-direction:column;gap:10px;">
               <div style="font-size:12px;color:var(--text-muted);">Loading reports...</div>
+            </div>
+          </div>
+          <div class="card" id="admin-feeds-panel" style="display:none;">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0;font-size:16px;font-weight:700;">Banlist &amp; GitHub Feeds Manager</h2>
+                <p class="card-subtitle">Manage TF2BD JSON feed URLs stored in Worker KV and push <span class="mono">feeds.json</span> to GitHub.</p>
+              </div>
+              <div class="row" style="gap:6px;flex-wrap:wrap;"><button class="btn" id="admin-feeds-refresh-btn" type="button">Reload</button><button class="btn btn-primary" id="admin-feeds-pull-btn" type="button">Refresh Feeds Now</button></div>
+            </div>
+            <div id="admin-feeds-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <div style="font-size:12px;color:var(--text-muted);">Loading feeds...</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--border-subtle);">
+              <label for="admin-feeds-bulk-input" style="font-size:12px;color:var(--text-secondary);">Bulk paste HTTPS JSON URL(s) (newline, comma, or space separated)</label>
+              <textarea id="admin-feeds-bulk-input" class="input mono" rows="3" placeholder="https://raw.githubusercontent.com/.../playerlist.json"></textarea>
+              <div class="row" style="flex-wrap:wrap;gap:8px;">
+                <input id="admin-feeds-label-input" class="input" type="text" placeholder="Optional label (when adding 1 URL)" style="flex:1;min-width:180px;" />
+                <button class="btn" id="admin-feeds-add-btn" type="button">Add Feed(s)</button>
+                <button class="btn btn-primary" id="admin-feeds-save-btn" type="button">Save Feeds</button>
+                <button class="btn" id="admin-feeds-push-btn" type="button">Push to GitHub (feeds.json)</button>
+              </div>
+              <div id="admin-feeds-status" style="min-height:18px;font-size:12px;color:var(--text-secondary);"></div>
             </div>
           </div>
         </div>
@@ -2781,6 +2805,9 @@ npx wrangler deploy</pre>
           setWorkerPill('ok', 'Worker: Online');
           renderBanner('Live data loaded from paw-steamrep-worker' + (payload.cached ? ' (cached).' : '.'), 'ok');
           renderDashboard();
+          if (typeof window.__renderCommunityFeedsHit === 'function') {
+            window.__renderCommunityFeedsHit(payload.steamid64, payload.community_feeds || null);
+          }
         } catch (err) {
           if (timeoutId) window.clearTimeout(timeoutId);
           console.warn('[SteamRep Inspector] performLookup failed, falling back to Demo:', err && err.message ? err.message : err);
@@ -3230,9 +3257,17 @@ npx wrangler deploy</pre>
         return Boolean(state.auth && String(state.auth.steamid64 || '').trim() === OWNER_STEAMID);
       }
       function renderReportReviewVisibility() {
+        const show = isSignedInOwner();
         const panel = document.getElementById('report-review-panel');
-        if (!panel) return;
-        panel.style.display = isSignedInOwner() ? 'block' : 'none';
+        if (panel) panel.style.display = show ? 'block' : 'none';
+        const feedsPanel = document.getElementById('admin-feeds-panel');
+        if (feedsPanel) {
+          feedsPanel.style.display = show ? 'block' : 'none';
+          if (show && !window.__adminFeedsLoadedOnce) {
+            window.__adminFeedsLoadedOnce = true;
+            if (typeof window.__loadAdminFeeds === 'function') window.__loadAdminFeeds();
+          }
+        }
       }
       function buildReportAuthHeaders() {
         const h = { 'Content-Type': 'application/json', Accept: 'application/json' };
@@ -4021,6 +4056,285 @@ npx wrangler deploy</pre>
         }
       });
     }
+  })();
+  (function initAdminFeedsManager() {
+    var ownerId = '76561198658992458';
+    var feedsState = [];
+    var githubConfigured = false;
+    function isOwner() {
+      try {
+        return Boolean(typeof state !== 'undefined' && state.auth && String(state.auth.steamid64 || '').trim() === ownerId);
+      } catch (_) {
+        return false;
+      }
+    }
+    function workerBase() {
+      try {
+        return normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+      } catch (_) {
+        return 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
+      }
+    }
+    function authHeaders() {
+      var h = { 'Content-Type': 'application/json', Accept: 'application/json' };
+      try {
+        if (state.auth && state.auth.token) h.Authorization = 'Bearer ' + state.auth.token;
+      } catch (_) {}
+      return h;
+    }
+    function setStatus(msg, isErr) {
+      var el = document.getElementById('admin-feeds-status');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.style.color = isErr ? 'var(--danger)' : 'var(--ok)';
+    }
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function inferLabel(url) {
+      try {
+        var u = new URL(url);
+        var parts = u.pathname.split('/').filter(Boolean);
+        return (parts[parts.length - 1] || u.hostname).replace(/\.json$/i, '') || u.hostname;
+      } catch (_) {
+        return 'Custom Feed';
+      }
+    }
+    function renderFeeds() {
+      var listEl = document.getElementById('admin-feeds-list');
+      if (!listEl) return;
+      if (!feedsState.length) {
+        listEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No feeds configured.</div>';
+        return;
+      }
+      listEl.innerHTML = feedsState.map(function (f, idx) {
+        var checked = f.enabled !== false ? 'checked' : '';
+        return (
+          '<div class="card-elevated" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;flex-wrap:wrap;">' +
+          '<label style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;cursor:pointer;">' +
+          '<input type="checkbox" data-feed-toggle="' + idx + '" ' + checked + ' />' +
+          '<span style="display:flex;flex-direction:column;gap:2px;">' +
+          '<strong style="font-size:12.5px;color:var(--text-primary);">' + esc(f.name) + '</strong>' +
+          '<span class="mono" style="font-size:11px;color:var(--text-muted);word-break:break-all;">' + esc(f.url) + '</span>' +
+          '<span style="font-size:11px;color:var(--text-secondary);">' +
+          esc(String(Number(f.entry_count || 0).toLocaleString()) + ' entries | Status: ' + String(f.status || 'pending') +
+          (f.last_checked ? ' | Checked: ' + new Date(f.last_checked).toLocaleString() : '')) +
+          '</span>' +
+          '</span></label>' +
+          '<button type="button" class="btn btn-sm" data-feed-del="' + idx + '">Delete</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+    async function loadFeeds() {
+      if (!isOwner()) return;
+      var listEl = document.getElementById('admin-feeds-list');
+      if (listEl) listEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">Loading feeds...</div>';
+      try {
+        var res = await fetch(workerBase() + '/api/feeds', { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        feedsState = Array.isArray(data.feeds) ? data.feeds : [];
+        githubConfigured = Boolean(data.github_sync_configured);
+        renderFeeds();
+        setStatus(
+          githubConfigured
+            ? 'Loaded ' + feedsState.length + ' feed(s). GitHub push is ready.'
+            : 'Loaded ' + feedsState.length + ' feed(s). Add GITHUB_TOKEN in Cloudflare Secrets to enable direct GitHub push.',
+          false
+        );
+      } catch (err) {
+        setStatus('Could not load feeds: ' + (err.message || 'Worker error'), true);
+      }
+    }
+    window.__loadAdminFeeds = loadFeeds;
+    document.addEventListener('change', function (e) {
+      var cb = e.target && e.target.closest ? e.target.closest('[data-feed-toggle]') : null;
+      if (!cb || !isOwner()) return;
+      var idx = Number(cb.getAttribute('data-feed-toggle'));
+      if (feedsState[idx]) feedsState[idx].enabled = Boolean(cb.checked);
+    });
+    document.addEventListener('click', async function (e) {
+      var del = e.target && e.target.closest ? e.target.closest('[data-feed-del]') : null;
+      if (del && isOwner()) {
+        var idx = Number(del.getAttribute('data-feed-del'));
+        if (idx >= 0 && idx < feedsState.length) {
+          feedsState.splice(idx, 1);
+          renderFeeds();
+          setStatus('Removed feed locally. Click Save Feeds to persist.', false);
+        }
+        return;
+      }
+      if (e.target && e.target.id === 'admin-feeds-refresh-btn' && isOwner()) {
+        loadFeeds();
+        return;
+      }
+      if (e.target && e.target.id === 'admin-feeds-pull-btn' && isOwner()) {
+        setStatus('Refreshing all enabled TF2BD feeds from GitHub...', false);
+        try {
+          var pullRes = await fetch(workerBase() + '/api/admin/feeds/refresh', {
+            method: 'POST',
+            headers: authHeaders()
+          });
+          var pullData = await pullRes.json().catch(function () { return {}; });
+          if (!pullRes.ok) throw new Error(pullData.error || ('HTTP ' + pullRes.status));
+          feedsState = Array.isArray(pullData.feeds) ? pullData.feeds : feedsState;
+          renderFeeds();
+          setStatus('Refreshed ' + (pullData.refreshed || feedsState.length) + ' enabled feed(s) live.', false);
+        } catch (pullErr) {
+          setStatus('Refresh failed: ' + (pullErr.message || 'Worker error'), true);
+        }
+        return;
+      }
+      if (e.target && e.target.id === 'admin-feeds-add-btn' && isOwner()) {
+        var bulkEl = document.getElementById('admin-feeds-bulk-input');
+        var labelEl = document.getElementById('admin-feeds-label-input');
+        var raw = bulkEl ? bulkEl.value.trim() : '';
+        var customLabel = labelEl ? labelEl.value.trim() : '';
+        if (!raw) {
+          setStatus('Paste one or more https:// JSON URLs first.', true);
+          return;
+        }
+        var tokens = raw.split(/[\s,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        var seen = {};
+        feedsState.forEach(function (f) {
+          seen[String(f.url || '').trim().replace(/\/+$/, '').toLowerCase()] = true;
+        });
+        var added = 0, skippedDup = 0, rejected = 0;
+        tokens.forEach(function (tok) {
+          try {
+            var u = new URL(tok);
+            if (u.protocol !== 'https:') { rejected++; return; }
+            var norm = u.toString().replace(/\/+$/, '').toLowerCase();
+            if (seen[norm]) { skippedDup++; return; }
+            seen[norm] = true;
+            feedsState.push({
+              name: (tokens.length === 1 && customLabel) ? customLabel : inferLabel(u.toString()),
+              url: u.toString(),
+              enabled: true
+            });
+            added++;
+          } catch (_) {
+            rejected++;
+          }
+        });
+        renderFeeds();
+        if (bulkEl) bulkEl.value = '';
+        if (labelEl) labelEl.value = '';
+        setStatus(
+          'Added ' + added + ' feed(s)' +
+          (skippedDup ? ', skipped ' + skippedDup + ' duplicate(s)' : '') +
+          (rejected ? ', rejected ' + rejected + ' invalid/non-HTTPS URL(s)' : '') +
+          '. Click Save Feeds to persist.',
+          added === 0 && rejected > 0
+        );
+        return;
+      }
+      if (e.target && e.target.id === 'admin-feeds-save-btn' && isOwner()) {
+        setStatus('Saving feeds to Worker KV...', false);
+        try {
+          var res = await fetch(workerBase() + '/api/admin/feeds', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({ feeds: feedsState })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          feedsState = Array.isArray(data.feeds) ? data.feeds : feedsState;
+          renderFeeds();
+          setStatus('Saved ' + feedsState.length + ' feed(s) to Worker KV.', false);
+        } catch (err) {
+          setStatus('Save failed: ' + (err.message || 'Worker error'), true);
+        }
+        return;
+      }
+      if (e.target && e.target.id === 'admin-feeds-push-btn' && isOwner()) {
+        setStatus('Pushing feeds.json to GitHub...', false);
+        try {
+          var res2 = await fetch(workerBase() + '/api/admin/feeds/push-github', {
+            method: 'POST',
+            headers: authHeaders()
+          });
+          var data2 = await res2.json().catch(function () { return {}; });
+          if (!res2.ok) throw new Error(data2.error || ('HTTP ' + res2.status));
+          setStatus(
+            'Pushed ' + (data2.count || feedsState.length) + ' feed(s) to ' +
+            (data2.repo || 'TonightVison/steamrep-inspector') + ' (' + (data2.path || 'feeds.json') + ').',
+            false
+          );
+        } catch (err2) {
+          setStatus(err2.message || 'GitHub push failed.', true);
+        }
+      }
+    });
+  })();
+  (function initCommunityFeedsDisplay() {
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function workerBase() {
+      try {
+        return normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+      } catch (_) {
+        return 'https://paw-steamrep-worker.remmyremmmyxd.workers.dev';
+      }
+    }
+    function render(data) {
+      var el = document.getElementById('community-feeds-result');
+      if (!el || !data) return;
+      var checked = Number(data.checked_feeds || 0);
+      var matches = Array.isArray(data.matches) ? data.matches : [];
+      el.style.display = 'block';
+      if (!matches.length) {
+        el.innerHTML =
+          '<div class="card-elevated" style="padding:10px 14px;border-color:var(--ok);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+          '<span style="font-size:12.5px;color:var(--ok);font-weight:600;">No matches across ' + checked + ' community TF2BD feed(s).</span>' +
+          '<span class="badge badge-ok">CLEAN</span>' +
+          '</div>';
+        return;
+      }
+      var rows = matches.map(function (m) {
+        var attrs = Array.isArray(m.attributes) ? m.attributes.join(', ') : 'flagged';
+        var note = m.notes ? ' - ' + m.notes : '';
+        return (
+          '<div style="font-size:12px;color:var(--text-primary);padding:4px 0;border-top:1px solid var(--border-subtle);">' +
+          '<strong>' + esc(m.feed_name || 'Community Feed') + '</strong> ' +
+          '<span class="badge badge-danger">' + esc(attrs) + '</span>' +
+          '<span style="color:var(--text-secondary);">' + esc(note) + '</span>' +
+          '</div>'
+        );
+      }).join('');
+      el.innerHTML =
+        '<div class="card-elevated" style="padding:10px 14px;border-color:var(--danger);display:flex;flex-direction:column;gap:6px;">' +
+        '<div class="row-between" style="flex-wrap:wrap;gap:6px;">' +
+        '<span style="font-size:12.5px;color:var(--danger);font-weight:700;">Flagged in ' + matches.length + ' of ' + checked + ' community TF2BD feed(s)</span>' +
+        '<span class="badge badge-danger">FEED HIT</span>' +
+        '</div>' +
+        rows +
+        '</div>';
+    }
+    window.__renderCommunityFeedsHit = async function (steamid64, preloaded) {
+      var el = document.getElementById('community-feeds-result');
+      if (!el || !steamid64) return;
+      if (preloaded && typeof preloaded === 'object' && Array.isArray(preloaded.matches)) {
+        render(preloaded);
+        return;
+      }
+      try {
+        var res = await fetch(workerBase() + '/api/feeds/lookup?steamid=' + encodeURIComponent(steamid64));
+        if (!res.ok) return;
+        var data = await res.json();
+        render(data);
+      } catch (_) {}
+    };
   })();
 </script>
 </body>
