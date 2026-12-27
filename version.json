@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.8.2",
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
-  "notes": "Compact BLU/RED single-line rows, cheater-join alerts, rep.pawenjoyer.fans integration, and Windows self-updater."
+  "notes": "v1.8.2: Pre-loads all 6 verified TF2BD banlist feeds by default for fresh installs (with URL-normalized deduplication for existing configs)."
 }
