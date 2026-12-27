@@ -1,3 +1,8 @@
+
+index.html
+
+
+
 <!DOCTYPE html>
 <html lang="en" data-theme="slate-indigo" data-density="comfortable">
 <head>
@@ -32,7 +37,6 @@
       --info: #38bdf8;
       --info-soft: rgba(56, 189, 248, 0.13);
     }
-
     [data-theme="steam-midnight"] {
       --bg-base: #0b1117;
       --bg-surface: #111b24;
@@ -56,7 +60,6 @@
       --info: #66c0f4;
       --info-soft: rgba(102, 192, 244, 0.14);
     }
-
     [data-theme="obsidian"] {
       --bg-base: #070709;
       --bg-surface: #0f0f13;
@@ -80,7 +83,6 @@
       --info: #93c5fd;
       --info-soft: rgba(147, 197, 253, 0.12);
     }
-
     [data-theme="tactical-emerald"] {
       --bg-base: #080f0d;
       --bg-surface: #0e1714;
@@ -104,7 +106,6 @@
       --info: #38bdf8;
       --info-soft: rgba(56, 189, 248, 0.13);
     }
-
     [data-theme="muted-plum"] {
       --bg-base: #0d0a12;
       --bg-surface: #15101d;
@@ -128,7 +129,6 @@
       --info: #818cf8;
       --info-soft: rgba(129, 140, 248, 0.14);
     }
-
     /* Density tokens */
     [data-density="comfortable"] {
       --card-pad: 18px;
@@ -140,14 +140,12 @@
       --grid-gap: 10px;
       --row-pad: 8px 10px;
     }
-
     /* =====================================================================
        BASE RESET & TYPOGRAPHY
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
     }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -159,22 +157,18 @@
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
-
     a {
       color: inherit;
       text-decoration: none;
     }
-
     button, input, select, textarea {
       font-family: inherit;
       font-size: inherit;
       color: inherit;
     }
-
     code, pre, .mono {
       font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
     }
-
     .icon {
       width: 16px;
       height: 16px;
@@ -189,7 +183,6 @@
     }
     .icon-sm { width: 14px; height: 14px; }
     .icon-lg { width: 20px; height: 20px; }
-
     /* =====================================================================
        LAYOUT SHELL
        ===================================================================== */
@@ -198,7 +191,6 @@
       flex-direction: column;
       min-height: 100vh;
     }
-
     .navbar {
       position: sticky;
       top: 0;
@@ -207,7 +199,6 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
     .navbar-inner {
       max-width: 1360px;
       margin: 0 auto;
@@ -218,7 +209,6 @@
       justify-content: space-between;
       gap: 16px;
     }
-
     .brand {
       display: flex;
       align-items: center;
@@ -226,7 +216,6 @@
       flex-shrink: 0;
       cursor: pointer;
     }
-
     .brand-mark {
       width: 34px;
       height: 34px;
@@ -238,25 +227,21 @@
       justify-content: center;
       color: var(--accent-hover);
     }
-
     .brand-text {
       display: flex;
       flex-direction: column;
       line-height: 1.15;
     }
-
     .brand-title {
       font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
-
     .brand-sub {
       font-size: 11px;
       color: var(--text-muted);
       letter-spacing: 0.01em;
     }
-
     .nav-tabs {
       display: flex;
       align-items: center;
@@ -265,7 +250,6 @@
       scrollbar-width: none;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
-
     .nav-tab {
       display: inline-flex;
       align-items: center;
@@ -290,14 +274,12 @@
       color: var(--text-primary);
       border-color: var(--accent-border);
     }
-
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
-
     .tier-pill {
       display: inline-flex;
       align-items: center;
@@ -323,7 +305,6 @@
       background: var(--accent-soft);
       color: var(--accent-hover);
     }
-
     .user-chip {
       display: inline-flex;
       align-items: center;
@@ -347,7 +328,6 @@
       object-fit: cover;
       border: 1px solid var(--border);
     }
-
     .icon-btn {
       width: 34px;
       height: 34px;
@@ -366,7 +346,6 @@
       border-color: var(--accent-border);
       background: var(--accent-soft);
     }
-
     .main-container {
       flex: 1;
       width: 100%;
@@ -374,14 +353,12 @@
       margin: 0 auto;
       padding: 20px;
     }
-
     .tab-panel {
       display: none;
     }
     .tab-panel.active {
       display: block;
     }
-
     /* =====================================================================
        CARDS, BUTTONS, INPUTS, BADGES
        ===================================================================== */
@@ -391,14 +368,12 @@
       border-radius: 12px;
       padding: var(--card-pad);
     }
-
     .card-elevated {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: var(--card-pad);
     }
-
     .card-header {
       display: flex;
       align-items: center;
@@ -407,7 +382,6 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
-
     .card-title {
       font-size: 14px;
       font-weight: 600;
@@ -416,13 +390,11 @@
       gap: 8px;
       margin: 0;
     }
-
     .card-subtitle {
       font-size: 12px;
       color: var(--text-muted);
       margin: 2px 0 0;
     }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -469,7 +441,6 @@
       font-size: 12px;
       border-radius: 6px;
     }
-
     .input, .select, .textarea {
       width: 100%;
       padding: 9px 12px;
@@ -543,7 +514,6 @@
       font-size: 12px;
       line-height: 1.5;
     }
-
     .badge {
       display: inline-flex;
       align-items: center;
@@ -563,7 +533,6 @@
     .badge-danger { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.32); color: var(--danger); }
     .badge-info { background: var(--info-soft); border-color: rgba(56, 189, 248, 0.32); color: var(--info); }
     .badge-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-hover); }
-
     .status-dot {
       width: 8px;
       height: 8px;
@@ -575,7 +544,6 @@
     .status-dot.ok { background: var(--ok); box-shadow: 0 0 8px rgba(34, 197, 94, 0.55); }
     .status-dot.warn { background: var(--warn); box-shadow: 0 0 8px rgba(245, 158, 11, 0.5); }
     .status-dot.danger { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
-
     .seg-group {
       display: inline-flex;
       padding: 3px;
@@ -602,16 +570,13 @@
       border: 1px solid var(--accent-border);
       padding: 4px 10px;
     }
-
     /* Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
     .grid-sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--grid-gap); }
-
     .stack { display: flex; flex-direction: column; gap: var(--grid-gap); }
     .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
     /* =====================================================================
        DASHBOARD SPECIFIC
        ===================================================================== */
@@ -638,7 +603,6 @@
       padding-left: 38px;
       height: 42px;
     }
-
     .sample-chips {
       display: flex;
       align-items: center;
@@ -664,7 +628,6 @@
       color: var(--text-primary);
       background: var(--bg-hover);
     }
-
     .banner {
       display: flex;
       align-items: center;
@@ -693,14 +656,12 @@
       border-color: var(--accent-border);
       color: var(--text-primary);
     }
-
     .profile-hero {
       display: grid;
       grid-template-columns: auto 1fr auto;
       gap: 20px;
       align-items: center;
     }
-
     .avatar-xl {
       width: 96px;
       height: 96px;
@@ -710,7 +671,6 @@
       background: var(--bg-elevated);
       display: block;
     }
-
     .avatar-sm {
       width: 36px;
       height: 36px;
@@ -720,7 +680,6 @@
       background: var(--bg-elevated);
       flex-shrink: 0;
     }
-
     .profile-name {
       font-size: 22px;
       font-weight: 700;
@@ -731,7 +690,6 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .profile-meta {
       display: flex;
       flex-wrap: wrap;
@@ -740,13 +698,11 @@
       color: var(--text-secondary);
       margin-top: 6px;
     }
-
     .profile-meta span {
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-
     /* Trust Ring */
     .trust-ring-wrap {
       display: flex;
@@ -786,7 +742,6 @@
       color: var(--text-muted);
       margin-top: 2px;
     }
-
     /* Valve Bans strip */
     .bans-grid {
       display: grid;
@@ -810,7 +765,6 @@
       font-weight: 700;
       margin-top: 3px;
     }
-
     /* Clickable Source Verification Cards */
     .source-card {
       display: flex;
@@ -867,7 +821,6 @@
       font-size: 11px;
       color: var(--text-muted);
     }
-
     /* Converter Table */
     .id-grid {
       display: grid;
@@ -899,7 +852,6 @@
       text-overflow: ellipsis;
       margin-top: 2px;
     }
-
     /* Lock Overlay */
     .locked-box {
       position: relative;
@@ -908,7 +860,6 @@
       padding: 18px;
       background: color-mix(in srgb, var(--bg-base) 70%, var(--bg-elevated));
     }
-
     /* =====================================================================
        PLAYER LIST TABLE
        ===================================================================== */
@@ -943,7 +894,6 @@
     }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--bg-hover); }
-
     .risk-bar-wrap {
       width: 112px;
       display: flex;
@@ -962,7 +912,6 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-
     /* Code blocks */
     .code-block {
       position: relative;
@@ -983,7 +932,6 @@
       top: 8px;
       right: 8px;
     }
-
     /* Plans */
     .plan-card {
       display: flex;
@@ -1018,7 +966,6 @@
       align-items: center;
       gap: 8px;
     }
-
     /* Theme Swatches */
     .theme-grid {
       display: grid;
@@ -1051,7 +998,6 @@
       border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
-
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -1075,7 +1021,6 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-
     /* Toast */
     .toast-host {
       position: fixed;
@@ -1104,7 +1049,6 @@
     .toast.ok { border-color: rgba(34, 197, 94, 0.45); }
     .toast.warn { border-color: rgba(245, 158, 11, 0.45); }
     .toast.danger { border-color: rgba(239, 68, 68, 0.45); }
-
     /* Footer */
     .footer {
       border-top: 1px solid var(--border);
@@ -1124,7 +1068,6 @@
       color: var(--text-muted);
     }
     .footer a:hover { color: var(--accent-hover); }
-
     /* Responsive */
     @media (max-width: 960px) {
       .grid-3 { grid-template-columns: 1fr; }
@@ -1154,7 +1097,6 @@
             <span class="brand-sub">TF2 &amp; CS2 · rep.pawenjoyer.fans</span>
           </div>
         </div>
-
         <nav class="nav-tabs" aria-label="Primary navigation">
           <button class="nav-tab active" data-tab="dashboard" type="button">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
@@ -1169,6 +1111,10 @@
             <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             Desktop App
           </button>
+          <button class="nav-tab" data-tab="report" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            Report Cheater
+          </button>
           <button class="nav-tab" data-tab="plans" type="button">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             Plans
@@ -1182,7 +1128,6 @@
             How It Works
           </button>
         </nav>
-
         <div class="nav-actions">
           <button class="tier-pill" id="nav-tier-pill" data-go-tab="plans" type="button" title="Preview subscription tier">
             Free Tier
@@ -1194,7 +1139,6 @@
         </div>
       </div>
     </header>
-
     <main class="main-container">
       <!-- =================================================================
            TAB 1: DASHBOARD
@@ -1220,7 +1164,6 @@
                 </span>
               </div>
             </div>
-
             <form id="lookup-form" class="lookup-bar" autocomplete="off">
               <div class="lookup-input-wrap">
                 <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1231,7 +1174,6 @@
                 Inspect Player
               </button>
             </form>
-
             <div class="sample-chips">
               <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">Quick Samples:</span>
               <button class="sample-chip" data-sample="clean" type="button">Clean Regular (TF2 / CS2)</button>
@@ -1240,13 +1182,10 @@
               <button class="sample-chip" data-sample="unconfigured" type="button">Partial / Unconfigured Sources</button>
             </div>
           </div>
-
           <!-- Status Banner -->
           <div id="lookup-banner" style="display:none;"></div>
-
           <!-- Profile Hero Card -->
           <div class="card" id="profile-hero-card"></div>
-
           <!-- Valve Bans Strip -->
           <div class="card">
             <div class="card-header">
@@ -1258,7 +1197,6 @@
             </div>
             <div class="bans-grid" id="bans-grid"></div>
           </div>
-
           <!-- Clickable Source-by-Source Verification Status Cards -->
           <div class="card">
             <div class="card-header">
@@ -1273,7 +1211,6 @@
             </div>
             <div class="grid-sources" id="sources-grid"></div>
           </div>
-
           <!-- BigInt SteamID Converter + Bulk Lobby Parser -->
           <div class="grid-2">
             <div class="card">
@@ -1293,7 +1230,6 @@
               <div id="conv-error" style="display:none;color:var(--danger);font-size:12px;margin-bottom:8px;"></div>
               <div class="id-grid" id="conv-output"></div>
             </div>
-
             <div class="card">
               <div class="card-header">
                 <div>
@@ -1310,7 +1246,6 @@
           </div>
         </div>
       </section>
-
       <!-- =================================================================
            TAB 2: PLAYER LIST (SHADEFALL-STYLE, LOCALSTORAGE)
            ================================================================= -->
@@ -1330,7 +1265,6 @@
                 </button>
               </div>
             </div>
-
             <div class="row-between" style="gap:10px;">
               <div class="row" id="list-filter-group">
                 <button class="seg-btn active" data-filter="all" type="button">All</button>
@@ -1343,7 +1277,6 @@
                 <input id="list-search" class="input" type="text" placeholder="Filter by name, SteamID64, reason, or source..." style="max-width:320px;padding:6px 10px;" />
               </div>
             </div>
-
             <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);justify-content:space-between;">
               <div class="row">
                 <button class="btn btn-sm" id="import-json-btn" type="button">
@@ -1363,7 +1296,6 @@
               <button class="btn btn-sm" id="reset-demo-list-btn" type="button">Restore Demo Entries</button>
             </div>
           </div>
-
           <div class="table-wrap">
             <table>
               <thead>
@@ -1384,7 +1316,6 @@
           </div>
         </div>
       </section>
-
       <!-- =================================================================
            TAB 3: DESKTOP APP (STEAMCHECK LIVE)
            ================================================================= -->
@@ -1401,14 +1332,12 @@
                 Download Release Placeholder
               </a>
             </div>
-
             <div class="row" style="margin-top:14px;">
               <label for="desktop-url-inline" style="font-size:12px;color:var(--text-secondary);white-space:nowrap;">Editable Release URL:</label>
               <input id="desktop-url-inline" class="input mono" type="url" style="flex:1;min-width:240px;" />
               <button class="btn btn-sm" id="desktop-url-save-btn" type="button">Save URL</button>
             </div>
           </div>
-
           <div class="grid-3">
             <div class="card">
               <h3 class="card-title" style="margin-bottom:8px;">1. Enable Console Logging</h3>
@@ -1418,7 +1347,6 @@
                 <pre>-condebug -novid</pre>
               </div>
             </div>
-
             <div class="card">
               <h3 class="card-title" style="margin-bottom:8px;">2. Run From Python</h3>
               <p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 10px;">Launch the watcher pointing at your Worker endpoint to resolve SteamID3 values from active lobbies automatically.</p>
@@ -1428,7 +1356,6 @@
   --worker https://paw-steamrep-worker.remmyremmmyxd.workers.dev</pre>
               </div>
             </div>
-
             <div class="card">
               <h3 class="card-title" style="margin-bottom:8px;">3. Package With PyInstaller</h3>
               <p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 10px;">Build a standalone single-file executable on Windows or Linux with no Python runtime needed for end users.</p>
@@ -1440,7 +1367,6 @@
               </div>
             </div>
           </div>
-
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">Tier Capability Matrix</h2>
@@ -1499,7 +1425,6 @@
           </div>
         </div>
       </section>
-
       <!-- =================================================================
            TAB 4: PLANS
            ================================================================= -->
@@ -1518,7 +1443,6 @@
               </div>
             </div>
           </div>
-
           <div class="grid-3">
             <div class="plan-card" data-plan-card="free">
               <div class="row-between">
@@ -1536,42 +1460,142 @@
               </ul>
               <button class="btn" data-select-tier="free" type="button" style="margin-top:auto;">Switch to Free Preview</button>
             </div>
-
-            <div class="plan-card" data-plan-card="supporter">
-              <div class="row-between">
-                <h2 style="margin:0;font-size:17px;">Supporter</h2>
-                <span class="badge badge-warn" id="plan-badge-supporter">Supporter</span>
-              </div>
-              <div class="plan-price">$4 <span style="font-size:13px;font-weight:400;color:var(--text-muted);">/ month</span></div>
-              <ul class="plan-features">
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Everything in Free</li>
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Unlimited local Player List entries</li>
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>TF2BD v3 bulk playerlist JSON export</li>
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Desktop JSON sync for SteamCheck Live</li>
-                <li><svg class="icon icon-sm" style="color:var(--text-muted);" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:var(--text-muted);">No Bulk Lobby status parser</span></li>
-              </ul>
-              <button class="btn" data-select-tier="supporter" type="button" style="margin-top:auto;">Preview Supporter</button>
-            </div>
-
             <div class="plan-card featured" data-plan-card="pro">
               <div class="row-between">
-                <h2 style="margin:0;font-size:17px;">Pro</h2>
-                <span class="badge badge-accent" id="plan-badge-pro">Recommended</span>
+                <h2 style="margin:0;font-size:17px;">30-Day Pro Pass</h2>
+                <span class="badge badge-accent" id="plan-badge-pro">One-Time / 30 Days</span>
               </div>
-              <div class="plan-price">$9 <span style="font-size:13px;font-weight:400;color:var(--text-muted);">/ month</span></div>
+              <div class="plan-price">$4.99 <span style="font-size:13px;font-weight:400;color:var(--text-muted);">/ 30 days (not auto-renewing)</span></div>
               <ul class="plan-features">
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Everything in Supporter</li>
+                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Everything in Free &amp; Supporter</li>
                 <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Bulk Lobby / Source <span class="mono">status</span> parser</li>
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>One-click cross-check against local flags</li>
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Priority Worker lookup caching</li>
-                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Full TF2BD v3 &amp; Desktop JSON export</li>
+                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Priority Worker lookup caching &amp; TF2BD v3 export</li>
+                <li><svg class="icon icon-sm" style="color:var(--warn);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span><strong>NOT an auto-renewing subscription.</strong> Renew manually every 30 days; Pro access automatically expires and reverts to Free after 30 days unless renewed.</span></li>
+                <li><svg class="icon icon-sm" style="color:var(--info);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Include your <strong>SteamID64</strong> at PayPal checkout so your pass activates on the right account.</span></li>
               </ul>
-              <button class="btn btn-primary" data-select-tier="pro" type="button" style="margin-top:auto;">Preview Pro</button>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
+                <a class="btn btn-primary" href="https://www.paypal.com/ncp/payment/LD9MPFTHUZDCS" target="_blank" rel="noopener noreferrer" style="justify-content:center;text-align:center;">Buy 30-Day Pro Pass ($4.99)</a>
+                <button class="btn" data-select-tier="pro" type="button" style="justify-content:center;">Preview Pro</button>
+              </div>
+            </div>
+            <div class="plan-card" data-plan-card="supporter">
+              <div class="row-between">
+                <h2 style="margin:0;font-size:17px;">Lifetime Supporter</h2>
+                <span class="badge badge-warn" id="plan-badge-supporter">One-Time Forever</span>
+              </div>
+              <div class="plan-price">$24.99 <span style="font-size:13px;font-weight:400;color:var(--text-muted);">one-time (never expires)</span></div>
+              <ul class="plan-features">
+                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Everything in Pro &amp; Free forever</li>
+                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Unlimited local Player List &amp; TF2BD v3 export</li>
+                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Desktop JSON sync for SteamCheck Live</li>
+                <li><svg class="icon icon-sm" style="color:var(--ok);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>No renewals — never expires</li>
+                <li><svg class="icon icon-sm" style="color:var(--info);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Include your <strong>SteamID64</strong> at PayPal checkout to link your account.</span></li>
+              </ul>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
+                <a class="btn btn-primary" href="https://www.paypal.com/ncp/payment/XPAXZXAKQD9WA" target="_blank" rel="noopener noreferrer" style="justify-content:center;text-align:center;">Get Lifetime Supporter ($24.99)</a>
+                <button class="btn" data-select-tier="supporter" type="button" style="justify-content:center;">Preview Supporter</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="plans-checkout-note" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13px;font-weight:600;">PayPal Checkout Instructions</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Include your 17-digit <strong>SteamID64</strong> in the note at PayPal checkout. The <strong>$4.99 30-Day Pro Pass</strong> is <strong>not</strong> an auto-renewing subscription and automatically reverts to Free after 30 days unless renewed manually.</div>
+              <div id="plans-expiry-notice" style="font-size:12px;color:var(--accent-hover);margin-top:6px;display:none;"></div>
+            </div>
+            <div id="plans-copy-sid-wrap" style="display:none;">
+              <button class="btn" type="button" data-copy-auth-sid>Copy My SteamID64</button>
             </div>
           </div>
         </div>
       </section>
-
+      <!-- =================================================================
+           TAB: REPORT CHEATER
+           ================================================================= -->
+      <section class="tab-panel" id="tab-report">
+        <div class="stack">
+          <div class="card">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+              <div>
+                <h1 style="margin:0;font-size:18px;font-weight:700;">Submit Player Report</h1>
+                <p class="card-subtitle">Demo file proof is required for every submission so reports stay fair and verifiable.</p>
+              </div>
+              <span class="badge badge-info">Demo Proof Required</span>
+            </div>
+            <form id="report-submit-form" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-secondary);">
+                  <span>Target SteamID64 or Profile URL *</span>
+                  <input id="report-target-input" class="input" type="text" placeholder="7656119... or https://steamcommunity.com/profiles/..." required />
+                </label>
+                <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-secondary);">
+                  <span>Game *</span>
+                  <select id="report-game-select" class="input">
+                    <option value="TF2">TF2 (Team Fortress 2)</option>
+                    <option value="CS2">CS2 (Counter-Strike 2)</option>
+                  </select>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-secondary);">
+                  <span>Reason *</span>
+                  <select id="report-reason-select" class="input">
+                    <option value="Aimbot / Triggerbot">Aimbot / Triggerbot</option>
+                    <option value="Wallhack / ESP">Wallhack / ESP</option>
+                    <option value="Spinbot / Bot">Spinbot / Bot</option>
+                    <option value="Exploiting">Exploiting</option>
+                    <option value="Harassment / Griefing">Harassment / Griefing</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-secondary);">
+                <span>Timestamps / Key Rounds &amp; Description (optional)</span>
+                <textarea id="report-notes-input" class="input" rows="3" placeholder="Example: Round 4 &amp; 7 (~tick 12400), instant snap headshots through smoke."></textarea>
+              </label>
+              <div class="card-elevated" style="display:flex;flex-direction:column;gap:10px;">
+                <div style="font-size:13px;font-weight:600;">Demo File Proof (Required)</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+                  <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-secondary);">
+                    <span>Direct Demo Share Link (https://...)</span>
+                    <input id="report-demo-url" class="input" type="url" placeholder="Google Drive, Dropbox, MediaFire, etc." />
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-secondary);">
+                    <span>Or select a local .dem file</span>
+                    <input id="report-demo-file" class="input" type="file" accept=".dem" />
+                  </label>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);">
+                  Large <span class="mono">.dem</span> files over ~15 MB should be uploaded to Google Drive or Dropbox (set sharing to "Anyone with the link") and pasted as a share link above.
+                </div>
+                <div id="report-demo-file-info" style="font-size:11.5px;color:var(--accent-hover);display:none;"></div>
+              </div>
+              <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="report-submit-btn" type="submit">Submit Report</button>
+                <span id="report-submit-status" style="font-size:12px;color:var(--text-secondary);"></span>
+              </div>
+            </form>
+          </div>
+          <details class="card" open>
+            <summary style="cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text-primary);user-select:none;">How to record &amp; find your demo file</summary>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+              <div><strong>TF2:</strong> Open console (<span class="mono">~</span>), type <span class="mono">record cheater1</span> (type <span class="mono">stop</span> when finished). File saves to <span class="mono">C:\Program Files (x86)\Steam\steamapps\common\Team Fortress 2\tf\cheater1.dem</span>. You can also turn on TF2's built-in <strong>DS-Enable</strong> auto-demos in Advanced Options.</div>
+              <div><strong>CS2:</strong> Open console (<span class="mono">~</span>), type <span class="mono">record cheater1</span> (<span class="mono">stop</span> to finish), saved in <span class="mono">...\Counter-Strike Global Offensive\game\csgo\cheater1.dem</span>, or download the match replay from Watch &rarr; Your Matches.</div>
+              <div><strong>Tip:</strong> Upload the <span class="mono">.dem</span> file to Google Drive or Dropbox (set sharing to "Anyone with the link") and paste the link if it is larger than a small upload.</div>
+            </div>
+          </details>
+          <div class="card" id="report-review-panel" style="display:none;">
+            <div class="row-between" style="flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0;font-size:16px;font-weight:700;">Report Review Queue</h2>
+                <p class="card-subtitle">Pending and recent player submissions awaiting moderation.</p>
+              </div>
+              <button class="btn" id="report-queue-refresh-btn" type="button">Refresh Queue</button>
+            </div>
+            <div id="report-queue-list" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:12px;color:var(--text-muted);">Loading reports...</div>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- =================================================================
            TAB 5: SUPPORT
            ================================================================= -->
@@ -1580,37 +1604,27 @@
           <div class="card">
             <h1 style="margin:0;font-size:18px;font-weight:700;">Support pawenjoyer.fans</h1>
             <p class="card-subtitle" style="max-width:720px;margin-top:6px;">SteamRep Inspector is maintained on <span class="mono">pawenjoyer.fans</span> and powered by <span class="mono">paw-steamrep-worker</span>. Contributions help keep lookup caching, community archives, and Worker uptime online. All checkout happens exclusively on <span class="mono">pawenjoyer.fans/support</span> — never inside this dashboard.</p>
-
-            <div class="grid-3" style="margin-top:18px;">
-              <a class="card-elevated support-card" data-support-link href="https://pawenjoyer.fans/support" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;gap:8px;transition:border-color 0.15s ease;">
+            <div class="grid-3" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+              <a class="card-elevated support-card" href="https://www.paypal.com/ncp/payment/LD9MPFTHUZDCS" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;gap:8px;border-color:var(--accent-border);">
                 <div class="row-between">
-                  <span style="font-size:20px;font-weight:700;">$3</span>
-                  <svg class="icon icon-sm" style="color:var(--text-muted);" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span style="font-size:20px;font-weight:700;">$4.99</span>
+                  <span class="badge badge-accent">30-Day Pass</span>
                 </div>
-                <div style="font-weight:600;">One-Time Boost</div>
-                <div style="font-size:12px;color:var(--text-secondary);">Helps cover daily Steam API and Worker request volume.</div>
+                <div style="font-weight:600;">30-Day Pro Pass (Not Auto-Renewing)</div>
+                <div style="font-size:12px;color:var(--text-secondary);">Manual renewal every 30 days. Automatically expires and reverts to Free after 30 days unless renewed. Include your <strong>SteamID64</strong> at PayPal checkout.</div>
               </a>
-
-              <a class="card-elevated support-card" data-support-link href="https://pawenjoyer.fans/support" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;gap:8px;border-color:var(--accent-border);">
+              <a class="card-elevated support-card" href="https://www.paypal.com/ncp/payment/XPAXZXAKQD9WA" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;gap:8px;border-color:var(--warn-border, var(--accent-border));">
                 <div class="row-between">
-                  <span style="font-size:20px;font-weight:700;">$7</span>
-                  <svg class="icon icon-sm" style="color:var(--accent-hover);" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span style="font-size:20px;font-weight:700;">$24.99</span>
+                  <span class="badge badge-warn">One-Time</span>
                 </div>
-                <div style="font-weight:600;">Infrastructure Tier</div>
-                <div style="font-size:12px;color:var(--text-secondary);">Supports caching storage, TF2/CS2 source sync, and desktop releases.</div>
-              </a>
-
-              <a class="card-elevated support-card" data-support-link href="https://pawenjoyer.fans/support" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;gap:8px;">
-                <div class="row-between">
-                  <span style="font-size:20px;font-weight:700;">$15</span>
-                  <svg class="icon icon-sm" style="color:var(--text-muted);" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </div>
-                <div style="font-weight:600;">Custom Sponsor</div>
-                <div style="font-size:12px;color:var(--text-secondary);">Funds ongoing feature development for SteamCheck Live and Worker APIs.</div>
+                <div style="font-weight:600;">Lifetime Supporter</div>
+                <div style="font-size:12px;color:var(--text-secondary);">One-time payment — never expires. Helps fund caching, TF2/CS2 source sync, and SteamCheck Live releases. Include your <strong>SteamID64</strong> at PayPal checkout.</div>
               </a>
             </div>
-
-            <div class="row" style="margin-top:18px;">
+            <div id="support-expiry-notice" style="font-size:12px;color:var(--accent-hover);margin-top:14px;display:none;"></div>
+            <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px;">
+              <button class="btn" type="button" data-copy-auth-sid id="support-copy-sid-btn" style="display:none;">Copy My SteamID64</button>
               <a class="btn btn-primary" data-support-link href="https://pawenjoyer.fans/support" target="_blank" rel="noopener noreferrer">
                 Open pawenjoyer.fans/support
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -1622,7 +1636,6 @@
           </div>
         </div>
       </section>
-
       <!-- =================================================================
            TAB 6: HOW IT WORKS & WORKER
            ================================================================= -->
@@ -1632,7 +1645,6 @@
             <h1 style="margin:0;font-size:18px;font-weight:700;">How It Works &amp; Worker API</h1>
             <p class="card-subtitle">No API keys are ever stored in this HTML file. All upstream requests are proxied server-side through <span class="mono">paw-steamrep-worker</span>.</p>
           </div>
-
           <div class="grid-2">
             <div class="card">
               <h2 class="card-title" style="margin-bottom:10px;">Health Check Endpoint</h2>
@@ -1653,7 +1665,6 @@
 }</pre>
               </div>
             </div>
-
             <div class="card">
               <h2 class="card-title" style="margin-bottom:10px;">Player Lookup Endpoint</h2>
               <div class="code-block" style="margin-bottom:10px;">
@@ -1674,7 +1685,6 @@
               </div>
             </div>
           </div>
-
           <div class="card">
             <h2 class="card-title" style="margin-bottom:10px;">Worker Secret Setup Notes</h2>
             <p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 10px;">Configure upstream credentials exclusively as encrypted Cloudflare Worker secrets. Any source without a configured secret returns <span class="mono">{ "status": "unconfigured" }</span> and renders cleanly as <strong>Not Configured</strong>.</p>
@@ -1690,7 +1700,6 @@ npx wrangler deploy</pre>
           </div>
         </div>
       </section>
-
       <!-- =================================================================
            TAB 7: SETTINGS
            ================================================================= -->
@@ -1707,7 +1716,6 @@ npx wrangler deploy</pre>
             </div>
             <div id="settings-auth-body"></div>
           </div>
-
           <!-- Themes -->
           <div class="card">
             <div class="card-header">
@@ -1732,7 +1740,6 @@ npx wrangler deploy</pre>
               </div>
             </div>
           </div>
-
           <!-- Preferences -->
           <div class="card">
             <div class="card-header">
@@ -1766,7 +1773,6 @@ npx wrangler deploy</pre>
               <button class="btn btn-sm btn-danger" id="reset-prefs-btn" type="button">Reset Preferences</button>
             </div>
           </div>
-
           <!-- Connections -->
           <div class="card">
             <div class="card-header">
@@ -1779,7 +1785,6 @@ npx wrangler deploy</pre>
                 Test /health
               </button>
             </div>
-
             <div class="grid-2">
               <div>
                 <label for="conn-worker-url" style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:5px;">Worker URL</label>
@@ -1798,18 +1803,15 @@ npx wrangler deploy</pre>
                 <input id="conn-download-url" class="input mono" type="url" />
               </div>
             </div>
-
             <div class="row" style="margin-top:14px;">
               <button class="btn btn-sm btn-primary" id="save-connections-btn" type="button">Save Connections</button>
               <button class="btn btn-sm" id="reset-connections-btn" type="button">Restore Default URLs</button>
             </div>
-
             <div id="health-results" style="margin-top:14px;"></div>
           </div>
         </div>
       </section>
     </main>
-
     <!-- FOOTER -->
     <footer class="footer">
       <div class="footer-inner">
@@ -1826,7 +1828,6 @@ npx wrangler deploy</pre>
       </div>
     </footer>
   </div>
-
   <!-- MODAL: ADD / EDIT PLAYER -->
   <div class="modal-backdrop" id="player-modal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
@@ -1885,14 +1886,11 @@ npx wrangler deploy</pre>
       </form>
     </div>
   </div>
-
   <!-- TOAST HOST -->
   <div class="toast-host" id="toast-host" aria-live="polite"></div>
-
   <script>
     (function () {
       'use strict';
-
       /* ===================================================================
          CONSTANTS & STORAGE KEYS
          =================================================================== */
@@ -1907,13 +1905,11 @@ npx wrangler deploy</pre>
         autoHealth: false,
         tier: 'free'
       };
-
       const STORAGE_KEYS = {
         config: 'paw_steamrep_config_v1',
         list: 'paw_steamrep_playerlist_v1',
         auth: 'paw_steamrep_auth_v1'
       };
-
       const THEMES = [
         { id: 'slate-indigo', name: 'Slate Indigo', desc: 'Default dark workspace', swatches: ['#0b0e14', '#171c2b', '#6366f1', '#eef2ff'] },
         { id: 'steam-midnight', name: 'Steam Midnight', desc: 'Valve blue-slate palette', swatches: ['#0b1117', '#16232f', '#38a3dc', '#e8f4fc'] },
@@ -1921,10 +1917,8 @@ npx wrangler deploy</pre>
         { id: 'tactical-emerald', name: 'Tactical Emerald', desc: 'Low-glare forest accent', swatches: ['#080f0d', '#14211d', '#10b981', '#ecfdf5'] },
         { id: 'muted-plum', name: 'Muted Plum', desc: 'Deep violet dark mode', swatches: ['#0d0a12', '#1e1729', '#a855f7', '#f5f0ff'] }
       ];
-
       const STEAM_ID64_BASE = 76561197960265728n;
       const FREE_TIER_CAP = 10;
-
       /* ===================================================================
          SAFE STORAGE HELPERS
          =================================================================== */
@@ -1937,7 +1931,6 @@ npx wrangler deploy</pre>
           return fallback;
         }
       }
-
       function saveJson(key, value) {
         try {
           window.localStorage.setItem(key, JSON.stringify(value));
@@ -1946,7 +1939,6 @@ npx wrangler deploy</pre>
           return false;
         }
       }
-
       function removeKey(key) {
         try {
           window.localStorage.removeItem(key);
@@ -1954,7 +1946,6 @@ npx wrangler deploy</pre>
           /* ignore */
         }
       }
-
       /* ===================================================================
          SVG MONOGRAM AVATAR FALLBACK (DETERMINISTIC, NO EXTERNAL IMAGES)
          =================================================================== */
@@ -1993,7 +1984,6 @@ npx wrangler deploy</pre>
           escapeXml(initials) + '</text></svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
-
       function escapeHtml(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
@@ -2002,21 +1992,17 @@ npx wrangler deploy</pre>
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
-
       function escapeXml(str) {
         return escapeHtml(str);
       }
-
       function isSafeHttpUrl(url) {
         if (!url || typeof url !== 'string') return false;
         return /^https?:\/\//i.test(url.trim());
       }
-
       function normalizeBaseUrl(url, fallback) {
         const cleaned = String(url || '').trim().replace(/\/+$/, '');
         return isSafeHttpUrl(cleaned) ? cleaned : fallback;
       }
-
       /* ===================================================================
          DEMO PROFILES & INITIAL PLAYER LIST
          =================================================================== */
@@ -2138,7 +2124,6 @@ npx wrangler deploy</pre>
           links: {}
         }
       };
-
       const DEMO_PLAYER_LIST = [
         {
           id: 'pl-1',
@@ -2174,7 +2159,6 @@ npx wrangler deploy</pre>
           updatedAt: '2026-12-20T09:10:00Z'
         }
       ];
-
       /* ===================================================================
          APPLICATION STATE
          =================================================================== */
@@ -2190,15 +2174,12 @@ npx wrangler deploy</pre>
         health: null,
         bulkResults: null
       };
-
       if (!Array.isArray(state.playerList)) {
         state.playerList = DEMO_PLAYER_LIST.map(function (item) { return Object.assign({}, item); });
         saveJson(STORAGE_KEYS.list, state.playerList);
       }
-
       if (!state.config.defaultGame) state.config.defaultGame = 'combined';
       state.gameMode = state.config.defaultGame;
-
       /* ===================================================================
          TOAST NOTIFICATIONS
          =================================================================== */
@@ -2213,7 +2194,6 @@ npx wrangler deploy</pre>
           if (el.parentNode) el.parentNode.removeChild(el);
         }, 3400);
       }
-
       function copyText(text, label) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
@@ -2225,7 +2205,6 @@ npx wrangler deploy</pre>
           fallbackCopy(text, label);
         }
       }
-
       function fallbackCopy(text, label) {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2241,24 +2220,20 @@ npx wrangler deploy</pre>
         }
         document.body.removeChild(ta);
       }
-
       /* ===================================================================
          BIGINT STEAMID CONVERTER
          =================================================================== */
       function parseSteamIdTo64(raw) {
         const s = String(raw || '').trim();
         if (!s) return null;
-
         // Full profile URL with steamid64
         const profMatch = s.match(/steamcommunity\.com\/profiles\/(\d{17})/i);
         if (profMatch) return BigInt(profMatch[1]);
-
         // Plain SteamID64 (17 digits)
         if (/^\d{17}$/.test(s)) {
           const id64 = BigInt(s);
           if (id64 >= STEAM_ID64_BASE) return id64;
         }
-
         // SteamID2: STEAM_X:Y:Z
         const id2 = s.match(/^STEAM_[0-5]:([01]):(\d+)$/i);
         if (id2) {
@@ -2266,21 +2241,17 @@ npx wrangler deploy</pre>
           const z = BigInt(id2[2]);
           return STEAM_ID64_BASE + (z * 2n) + y;
         }
-
         // SteamID3: [U:1:W] or U:1:W
         const id3 = s.match(/^\[?U:1:(\d+)\]?$/i);
         if (id3) {
           return STEAM_ID64_BASE + BigInt(id3[1]);
         }
-
         // Plain AccountID (32-bit unsigned)
         if (/^\d{1,10}$/.test(s)) {
           return STEAM_ID64_BASE + BigInt(s);
         }
-
         return null;
       }
-
       function convertSteamId(raw) {
         const id64 = parseSteamIdTo64(raw);
         if (id64 === null || id64 < STEAM_ID64_BASE) return null;
@@ -2294,12 +2265,10 @@ npx wrangler deploy</pre>
           accountId: accountId.toString()
         };
       }
-
       function renderConverter(rawInput) {
         const out = document.getElementById('conv-output');
         const err = document.getElementById('conv-error');
         if (!out || !err) return;
-
         const target = rawInput != null ? rawInput : document.getElementById('conv-input').value;
         const result = convertSteamId(target);
         if (!result) {
@@ -2309,7 +2278,6 @@ npx wrangler deploy</pre>
           return;
         }
         err.style.display = 'none';
-
         const rows = [
           { label: 'SteamID64', val: result.steamid64 },
           { label: 'SteamID2', val: result.steamid2 },
@@ -2328,26 +2296,22 @@ npx wrangler deploy</pre>
           );
         }).join('');
       }
-
       /* ===================================================================
          THEME & DENSITY APPLICATION
          =================================================================== */
       function applyConfig() {
         document.documentElement.setAttribute('data-theme', state.config.theme || 'slate-indigo');
         document.documentElement.setAttribute('data-density', state.config.density || 'comfortable');
-
         // Sync outbound brand links
         const mainUrl = normalizeBaseUrl(state.config.mainSiteUrl, DEFAULT_CONFIG.mainSiteUrl);
         const supportUrl = normalizeBaseUrl(state.config.supportUrl, DEFAULT_CONFIG.supportUrl);
         const downloadUrl = normalizeBaseUrl(state.config.downloadUrl, DEFAULT_CONFIG.downloadUrl);
-
         document.querySelectorAll('[data-mainsite-link]').forEach(function (el) { el.setAttribute('href', mainUrl); });
         document.querySelectorAll('[data-support-link]').forEach(function (el) { el.setAttribute('href', supportUrl); });
         const dlLink = document.getElementById('desktop-download-link');
         if (dlLink) dlLink.setAttribute('href', downloadUrl);
         const dlInput = document.getElementById('desktop-url-inline');
         if (dlInput && document.activeElement !== dlInput) dlInput.value = downloadUrl;
-
         // Tier pill & switcher
         const tier = state.config.tier || 'free';
         const pill = document.getElementById('nav-tier-pill');
@@ -2369,7 +2333,6 @@ npx wrangler deploy</pre>
             b.className = 'badge' + (t === 'pro' ? ' badge-accent' : t === 'supporter' ? ' badge-warn' : '');
           }
         });
-
         // Game mode segmented buttons
         document.querySelectorAll('#game-mode-group .seg-btn').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-game') === state.gameMode);
@@ -2378,7 +2341,6 @@ npx wrangler deploy</pre>
         if (modeBadge) {
           modeBadge.textContent = state.gameMode === 'tf2' ? 'TF2 Focus' : state.gameMode === 'cs2' ? 'CS2 Focus' : 'Combined View';
         }
-
         // Settings form sync
         const defGame = document.getElementById('pref-default-game');
         if (defGame) defGame.value = state.config.defaultGame;
@@ -2386,7 +2348,6 @@ npx wrangler deploy</pre>
         if (dens) dens.value = state.config.density;
         const autoH = document.getElementById('pref-auto-health');
         if (autoH) autoH.checked = Boolean(state.config.autoHealth);
-
         const cw = document.getElementById('conn-worker-url');
         if (cw && document.activeElement !== cw) cw.value = state.config.workerUrl;
         const cm = document.getElementById('conn-main-url');
@@ -2395,12 +2356,10 @@ npx wrangler deploy</pre>
         if (cs && document.activeElement !== cs) cs.value = state.config.supportUrl;
         const cd = document.getElementById('conn-download-url');
         if (cd && document.activeElement !== cd) cd.value = state.config.downloadUrl;
-
         renderThemeSelector();
         updateListCountBadges();
         renderBulkParser();
       }
-
       function renderThemeSelector() {
         const sel = document.getElementById('pref-theme-select');
         if (sel) sel.value = state.config.theme || 'slate-indigo';
@@ -2413,7 +2372,6 @@ npx wrangler deploy</pre>
           }).join('') +
           '<span style="font-size:12px;color:var(--text-secondary);margin-left:4px;">' + escapeHtml(activeTheme.name) + '</span>';
       }
-
       /* ===================================================================
          TAB NAVIGATION
          =================================================================== */
@@ -2429,8 +2387,8 @@ npx wrangler deploy</pre>
         if (settingsBtn) settingsBtn.classList.toggle('active', tabId === 'settings');
         if (tabId === 'player-list') renderPlayerList();
         if (tabId === 'settings') renderAuthUi();
+        if (tabId === 'report') { renderReportReviewVisibility(); if (isSignedInOwner()) loadReportReviewQueue(); }
       }
-
       /* ===================================================================
          TRUST SCORE CALCULATION
          =================================================================== */
@@ -2438,12 +2396,10 @@ npx wrangler deploy</pre>
         let score = 88;
         const bans = (profile.steam && profile.steam.bans) || {};
         const localEntry = state.playerList.find(function (p) { return p.steamid64 === profile.steamid64; });
-
         if (bans.VACBanned) score -= 45;
         if (bans.NumberOfGameBans > 0) score -= 25;
         if (bans.CommunityBanned) score -= 20;
         if (bans.EconomyBan && bans.EconomyBan !== 'none') score -= 10;
-
         if (profile.steamhistory && profile.steamhistory.status === 'ok' && Array.isArray(profile.steamhistory.bans) && profile.steamhistory.bans.length > 0) {
           score -= Math.min(35, profile.steamhistory.bans.length * 22);
         }
@@ -2455,10 +2411,8 @@ npx wrangler deploy</pre>
         }
         const vis = profile.steam && profile.steam.summary && profile.steam.summary.communityvisibilitystate;
         if (vis === 1) score -= 8;
-
         return Math.max(0, Math.min(100, Math.round(score)));
       }
-
       /* ===================================================================
          RENDER DASHBOARD PROFILE + BANS + SOURCE CARDS
          =================================================================== */
@@ -2474,7 +2428,6 @@ npx wrangler deploy</pre>
         el.className = 'banner' + (kind ? ' banner-' + kind : '');
         el.innerHTML = '<span>' + escapeHtml(message) + '</span>';
       }
-
       function renderDashboard() {
         const p = state.currentProfile || DEMO_PROFILES.clean;
         const sid = p.steamid64 || '76561197960287930';
@@ -2486,19 +2439,16 @@ npx wrangler deploy</pre>
           : (summary.avatarfull && summary.avatarfull.indexOf('data:image/svg+xml') === 0
               ? summary.avatarfull
               : (isSafeHttpUrl(summary.avatarmedium) ? summary.avatarmedium : makeMonogramAvatar(persona, sid)));
-
         const localEntry = state.playerList.find(function (item) { return item.steamid64 === sid; });
         const score = computeTrustScore(p);
         const scoreColor = score >= 75 ? 'var(--ok)' : score >= 45 ? 'var(--warn)' : 'var(--danger)';
         const radius = 44;
         const circumference = 2 * Math.PI * radius;
         const offset = circumference - (score / 100) * circumference;
-
         const createdStr = summary.timecreated
           ? new Date(summary.timecreated * 1000).toISOString().slice(0, 10)
           : 'Private / Unknown';
         const fetchedStr = p.fetchedAt ? p.fetchedAt.replace('T', ' ').slice(0, 19) + ' UTC' : 'Live';
-
         const statusBadge = localEntry && localEntry.status === 'confirmed'
           ? '<span class="badge badge-danger">Confirmed Ban (Local)</span>'
           : localEntry && localEntry.status === 'flagged'
@@ -2506,7 +2456,6 @@ npx wrangler deploy</pre>
             : bans.VACBanned
               ? '<span class="badge badge-danger">VAC Banned</span>'
               : '<span class="badge badge-ok">No Valve Bans</span>';
-
         const heroEl = document.getElementById('profile-hero-card');
         if (heroEl) {
           heroEl.innerHTML =
@@ -2540,7 +2489,6 @@ npx wrangler deploy</pre>
             '<span style="font-size:11.5px;color:var(--text-muted);">Composite heuristic</span>' +
             '</div>' +
             '</div>';
-
           const flagBtn = document.getElementById('hero-flag-btn');
           if (flagBtn) {
             flagBtn.addEventListener('click', function () {
@@ -2554,7 +2502,6 @@ npx wrangler deploy</pre>
             });
           }
         }
-
         // Bans strip
         const bansEl = document.getElementById('bans-grid');
         if (bansEl) {
@@ -2574,16 +2521,13 @@ npx wrangler deploy</pre>
             );
           }).join('');
         }
-
         // Source-by-source clickable verification cards
         renderSourceCards(p, sid, localEntry);
-
         // Sync converter with current profile SteamID64
         const convInput = document.getElementById('conv-input');
         if (convInput) convInput.value = sid;
         renderConverter(sid);
       }
-
       function formatSourceState(srcObj, okDetail) {
         if (!srcObj || srcObj.status === 'unconfigured') {
           return { badge: '<span class="badge">Not Configured</span>', detail: 'Worker key not configured for this source. Click card to inspect externally.' };
@@ -2593,33 +2537,27 @@ npx wrangler deploy</pre>
         }
         return { badge: '<span class="badge badge-ok">Checked</span>', detail: srcObj.summary || okDetail };
       }
-
       function renderSourceCards(p, sid, localEntry) {
         const grid = document.getElementById('sources-grid');
         if (!grid) return;
-
         const steamState = (p.steam && p.steam.summary)
           ? {
               badge: (p.steam.bans && p.steam.bans.VACBanned) ? '<span class="badge badge-danger">Ban Found</span>' : '<span class="badge badge-ok">Verified</span>',
               detail: 'Profile retrieved. ' + ((p.steam.bans && p.steam.bans.VACBanned) ? (p.steam.bans.NumberOfVACBans + ' VAC ban(s) recorded.') : 'No Valve bans on record.')
             }
           : formatSourceState(p.steam, 'Steam profile standing lookup.');
-
         const shState = formatSourceState(p.steamhistory, 'Community sourceban and server history archive.');
         if (p.steamhistory && p.steamhistory.status === 'ok' && Array.isArray(p.steamhistory.bans) && p.steamhistory.bans.length > 0) {
           shState.badge = '<span class="badge badge-danger">' + p.steamhistory.bans.length + ' Ban(s)</span>';
         }
-
         const leetState = formatSourceState(p.leetify, 'CS2 match rating, aim telemetry, and win-rate summary.');
         const faceitState = formatSourceState(p.faceit, 'FACEIT competitive profile and suspension standing.');
         if (p.faceit && p.faceit.banned) {
           faceitState.badge = '<span class="badge badge-danger">Suspended</span>';
         }
-
         const faceitUrl = (p.faceit && isSafeHttpUrl(p.faceit.faceit_url))
           ? p.faceit.faceit_url
           : 'https://faceitfinder.com/profile/' + encodeURIComponent(sid);
-
         const localBadge = localEntry
           ? (localEntry.status === 'confirmed'
               ? '<span class="badge badge-danger">Confirmed</span>'
@@ -2627,7 +2565,6 @@ npx wrangler deploy</pre>
                 ? '<span class="badge badge-warn">Flagged</span>'
                 : '<span class="badge badge-ok">Clean</span>')
           : '<span class="badge">Not Listed</span>';
-
         const cards = [
           {
             name: 'Steam Web API',
@@ -2688,10 +2625,8 @@ npx wrangler deploy</pre>
             external: false
           }
         ];
-
         const extIcon = '<svg class="icon icon-sm source-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
         const arrowIcon = '<svg class="icon icon-sm source-ext" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-
         grid.innerHTML = cards.map(function (c) {
           if (c.external) {
             return (
@@ -2724,7 +2659,6 @@ npx wrangler deploy</pre>
             '</a>'
           );
         }).join('');
-
         grid.querySelectorAll('[data-open-player-list]').forEach(function (el) {
           el.addEventListener('click', function (ev) {
             ev.preventDefault();
@@ -2732,7 +2666,6 @@ npx wrangler deploy</pre>
           });
         });
       }
-
       /* ===================================================================
          LIVE WORKER LOOKUP & HEALTH CHECK
          =================================================================== */
@@ -2742,7 +2675,6 @@ npx wrangler deploy</pre>
         if (dot) dot.className = 'status-dot' + (status ? ' ' + status : '');
         if (txt) txt.textContent = label;
       }
-
       async function checkWorkerHealth(showToast) {
         const url = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl) + '/health';
         setWorkerPill('warn', 'Checking /health...');
@@ -2763,7 +2695,6 @@ npx wrangler deploy</pre>
           return null;
         }
       }
-
       function renderHealthResults(data, errorMsg) {
         const host = document.getElementById('health-results');
         if (!host) return;
@@ -2803,7 +2734,6 @@ npx wrangler deploy</pre>
           '</div>' +
           '</div>';
       }
-
       async function performLookup(rawQuery) {
         const q = String(rawQuery || '').trim();
         if (!q) {
@@ -2813,7 +2743,6 @@ npx wrangler deploy</pre>
         const btn = document.getElementById('lookup-submit-btn');
         if (btn) btn.disabled = true;
         renderBanner('Querying paw-steamrep-worker for "' + q + '"...', 'info');
-
         const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
         const lookupUrl = base + '/api/lookup?input=' + encodeURIComponent(q);
         console.log('[SteamRep Inspector] performLookup start:', { query: q, url: lookupUrl });
@@ -2858,7 +2787,6 @@ npx wrangler deploy</pre>
           if (btn) btn.disabled = false;
         }
       }
-
       /* ===================================================================
          BULK LOBBY / STATUS PARSER (PRO-GATED)
          =================================================================== */
@@ -2871,7 +2799,6 @@ npx wrangler deploy</pre>
           badge.textContent = isPro ? 'Unlocked (Pro)' : 'Pro Feature';
           badge.className = isPro ? 'badge badge-ok' : 'badge badge-accent';
         }
-
         if (!isPro) {
           host.innerHTML =
             '<div class="locked-box">' +
@@ -2894,7 +2821,6 @@ npx wrangler deploy</pre>
           });
           return;
         }
-
         host.innerHTML =
           '<textarea id="bulk-status-input" class="textarea" placeholder="# 12 &quot;SilentSpin_Demo&quot; [U:1:852079950] 05:14 42 0 active&#10;# 14 &quot;RobinWalker_Demo&quot; [U:1:22202] 18:02 28 0 active"></textarea>' +
           '<div class="row" style="margin-top:10px;justify-content:space-between;">' +
@@ -2905,7 +2831,6 @@ npx wrangler deploy</pre>
           '<button class="btn btn-sm" id="bulk-clear-btn" type="button">Clear</button>' +
           '</div>' +
           '<div id="bulk-results" style="margin-top:12px;"></div>';
-
         document.getElementById('bulk-sample-btn').addEventListener('click', function () {
           document.getElementById('bulk-status-input').value =
             '# userid name                uniqueid            connected ping loss state\n' +
@@ -2913,13 +2838,11 @@ npx wrangler deploy</pre>
             '#     14 "RobinWalker_Demo"  [U:1:22202]         18:02       28    0 active\n' +
             '#     19 "PrefireBot_Demo"   STEAM_0:0:242144969 01:05       61    0 active';
         });
-
         document.getElementById('bulk-clear-btn').addEventListener('click', function () {
           document.getElementById('bulk-status-input').value = '';
           state.bulkResults = null;
           document.getElementById('bulk-results').innerHTML = '';
         });
-
         document.getElementById('bulk-parse-btn').addEventListener('click', function () {
           const text = document.getElementById('bulk-status-input').value || '';
           const regex = /(\[U:1:\d+\]|STEAM_[0-5]:[01]:\d+|\b7656119\d{10}\b)/gi;
@@ -2941,10 +2864,8 @@ npx wrangler deploy</pre>
           state.bulkResults = parsed;
           renderBulkResults();
         });
-
         if (state.bulkResults) renderBulkResults();
       }
-
       function renderBulkResults() {
         const host = document.getElementById('bulk-results');
         if (!host) return;
@@ -2980,7 +2901,6 @@ npx wrangler deploy</pre>
           });
         });
       }
-
       /* ===================================================================
          PLAYER LIST (SHADEFALL-STYLE CRUD + IMPORT/EXPORT)
          =================================================================== */
@@ -2988,7 +2908,6 @@ npx wrangler deploy</pre>
         const count = state.playerList.length;
         const navBadge = document.getElementById('nav-list-count');
         if (navBadge) navBadge.textContent = String(count);
-
         const capBadge = document.getElementById('list-cap-badge');
         if (capBadge) {
           if (state.config.tier === 'free') {
@@ -3000,7 +2919,6 @@ npx wrangler deploy</pre>
           }
         }
       }
-
       function toggleFlagForProfile(profile) {
         const sid = profile.steamid64;
         const existing = state.playerList.find(function (p) { return p.steamid64 === sid; });
@@ -3034,12 +2952,10 @@ npx wrangler deploy</pre>
         renderDashboard();
         renderPlayerList();
       }
-
       function renderPlayerList() {
         updateListCountBadges();
         const tbody = document.getElementById('player-list-tbody');
         if (!tbody) return;
-
         const q = (state.listSearch || '').trim().toLowerCase();
         const filtered = state.playerList.filter(function (item) {
           if (state.listFilter === 'flagged' && item.status !== 'flagged') return false;
@@ -3050,12 +2966,10 @@ npx wrangler deploy</pre>
           const hay = [item.name, item.steamid64, item.reason, (item.sources || []).join(' '), item.game, item.status].join(' ').toLowerCase();
           return hay.indexOf(q) !== -1;
         });
-
         if (!filtered.length) {
           tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:28px;">No matching player entries found.</td></tr>';
           return;
         }
-
         tbody.innerHTML = filtered.map(function (item) {
           const pfp = makeMonogramAvatar(item.name, item.steamid64);
           const statusBadge = item.status === 'confirmed'
@@ -3067,7 +2981,6 @@ npx wrangler deploy</pre>
           const riskColor = risk >= 75 ? 'var(--danger)' : risk >= 40 ? 'var(--warn)' : 'var(--ok)';
           const tags = (item.sources || []).map(function (s) { return '<span class="badge" style="font-size:10.5px;">' + escapeHtml(s) + '</span>'; }).join(' ');
           const updated = item.updatedAt ? item.updatedAt.slice(0, 10) : '—';
-
           return (
             '<tr>' +
             '<td><div class="row" style="gap:9px;flex-wrap:nowrap;"><img class="avatar-sm" src="' + escapeHtml(pfp) + '" alt="" /><strong style="white-space:nowrap;">' + escapeHtml(item.name) + '</strong></div></td>' +
@@ -3089,7 +3002,6 @@ npx wrangler deploy</pre>
             '</tr>'
           );
         }).join('');
-
         tbody.querySelectorAll('[data-pl-inspect]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const sid = btn.getAttribute('data-pl-inspect');
@@ -3098,7 +3010,6 @@ npx wrangler deploy</pre>
             performLookup(sid);
           });
         });
-
         tbody.querySelectorAll('[data-pl-toggle]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-pl-toggle');
@@ -3113,7 +3024,6 @@ npx wrangler deploy</pre>
             toast('Updated status for ' + entry.name + '.', 'ok');
           });
         });
-
         tbody.querySelectorAll('[data-pl-edit]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-pl-edit');
@@ -3121,7 +3031,6 @@ npx wrangler deploy</pre>
             if (entry) openPlayerModal(entry);
           });
         });
-
         tbody.querySelectorAll('[data-pl-del]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-pl-del');
@@ -3133,7 +3042,6 @@ npx wrangler deploy</pre>
           });
         });
       }
-
       function openPlayerModal(entry) {
         const modal = document.getElementById('player-modal');
         if (!modal) return;
@@ -3148,12 +3056,10 @@ npx wrangler deploy</pre>
         document.getElementById('pm-reason').value = entry ? (entry.reason || '') : '';
         modal.classList.add('open');
       }
-
       function closePlayerModal() {
         const modal = document.getElementById('player-modal');
         if (modal) modal.classList.remove('open');
       }
-
       function downloadJsonFile(filename, dataObj) {
         const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -3165,7 +3071,6 @@ npx wrangler deploy</pre>
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       }
-
       function exportDesktopJson() {
         downloadJsonFile('steamcheck_playerlist.json', {
           schema: 'pawenjoyer.steamcheck.v1',
@@ -3174,7 +3079,6 @@ npx wrangler deploy</pre>
         });
         toast('Exported Desktop JSON.', 'ok');
       }
-
       function exportTf2bdJson() {
         if (state.config.tier === 'free') {
           toast('TF2BD v3 bulk export requires Supporter or Pro. Switch preview tier in Plans.', 'warn');
@@ -3203,7 +3107,6 @@ npx wrangler deploy</pre>
         });
         toast('Exported TF2BD v3 JSON (' + players.length + ' flagged entries).', 'ok');
       }
-
       function importPlayerJsonFile(file) {
         if (!file) return;
         const reader = new FileReader();
@@ -3248,7 +3151,6 @@ npx wrangler deploy</pre>
         };
         reader.readAsText(file);
       }
-
       /* ===================================================================
          STEAM AUTH HASH PARSING & RENDERING
          =================================================================== */
@@ -3257,7 +3159,6 @@ npx wrangler deploy</pre>
         while (base64.length % 4) base64 += '=';
         return decodeURIComponent(escape(window.atob(base64)));
       }
-
       function formatAccountAge(timecreated) {
         if (!timecreated) return null;
         const createdMs = Number(timecreated) * 1000;
@@ -3269,7 +3170,6 @@ npx wrangler deploy</pre>
         }
         return diffDays + 'd old';
       }
-
       async function enrichAuthFromWorker(queryOrId, silent) {
         const q = String(queryOrId || '').trim();
         if (!q) return null;
@@ -3283,7 +3183,6 @@ npx wrangler deploy</pre>
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const payload = await res.json();
           if (!payload || !payload.steamid64) throw new Error('Invalid lookup payload');
-
           const summary = (payload.steam && payload.steam.summary) || {};
           const bans = (payload.steam && payload.steam.bans) || {};
           const resolvedName = summary.personaname || (state.auth && state.auth.personaname) || ('Steam_' + String(payload.steamid64).slice(-4));
@@ -3294,7 +3193,6 @@ npx wrangler deploy</pre>
                 : ((state.auth && state.auth.avatar) || makeMonogramAvatar(resolvedName, payload.steamid64)));
           const hasBan = Boolean(bans.VACBanned || (bans.NumberOfGameBans > 0) || bans.CommunityBanned);
           const ageLabel = formatAccountAge(summary.timecreated);
-
           state.auth = {
             steamid64: String(payload.steamid64),
             personaname: resolvedName,
@@ -3308,7 +3206,184 @@ npx wrangler deploy</pre>
             updatedAt: new Date().toISOString()
           };
           saveJson(STORAGE_KEYS.auth, state.auth);
-          renderAuthUi();
+          const OWNER_STEAMID = '76561198658992458';
+      function isSignedInOwner() {
+        return Boolean(state.auth && String(state.auth.steamid64 || '').trim() === OWNER_STEAMID);
+      }
+      function renderReportReviewVisibility() {
+        const panel = document.getElementById('report-review-panel');
+        if (!panel) return;
+        panel.style.display = isSignedInOwner() ? 'block' : 'none';
+      }
+      function buildReportAuthHeaders() {
+        const h = { 'Content-Type': 'application/json', Accept: 'application/json' };
+        if (state.auth && state.auth.token) {
+          h.Authorization = 'Bearer ' + state.auth.token;
+        }
+        return h;
+      }
+      async function loadReportReviewQueue() {
+        const listEl = document.getElementById('report-queue-list');
+        if (!listEl || !isSignedInOwner()) return;
+        const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+        listEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">Loading reports...</div>';
+        try {
+          const res = await fetch(base + '/api/admin/reports', {
+            method: 'GET',
+            headers: buildReportAuthHeaders()
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const items = Array.isArray(data.reports) ? data.reports : [];
+          if (!items.length) {
+            listEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No reports in the queue.</div>';
+            return;
+          }
+          listEl.innerHTML = items.map(function (r) {
+            const sid = escapeHtml(String(r.target_steamid64 || ''));
+            const demoHtml = isSafeHttpUrl(r.demo_url)
+              ? '<a href="' + escapeHtml(r.demo_url) + '" target="_blank" rel="noopener noreferrer" class="btn" style="padding:4px 8px;font-size:11px;">Open Demo</a>'
+              : '<span class="badge">' + escapeHtml(r.demo_file_name || 'Demo attached') + '</span>';
+            const prioBadge = r.priority ? '<span class="badge badge-accent">PRIORITY</span>' : '';
+            const statusClass = r.status === 'approved' ? 'badge-ok' : r.status === 'rejected' ? 'badge-danger' : 'badge-warn';
+            return (
+              '<div class="card-elevated" style="display:flex;flex-direction:column;gap:8px;">' +
+              '<div class="row-between" style="flex-wrap:wrap;gap:6px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="mono" data-queue-lookup="' + sid + '" style="background:none;border:none;color:var(--accent-hover);cursor:pointer;font-weight:700;padding:0;">' + sid + '</button>' +
+              '<span class="badge">' + escapeHtml(r.game || 'TF2') + '</span>' +
+              '<span class="badge ' + statusClass + '">' + escapeHtml((r.status || 'pending').toUpperCase()) + '</span>' +
+              prioBadge +
+              '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<a class="btn" style="padding:4px 8px;font-size:11px;" href="https://steamhistory.net/id/' + sid + '" target="_blank" rel="noopener noreferrer">SteamHistory</a>' +
+              demoHtml +
+              '</div></div>' +
+              '<div style="font-size:12px;color:var(--text-primary);"><strong>' + escapeHtml(r.reason || '') + '</strong>' + (r.notes ? ' — ' + escapeHtml(r.notes) : '') + '</div>' +
+              '<div class="row-between" style="flex-wrap:wrap;gap:6px;">' +
+              '<span style="font-size:11px;color:var(--text-muted);">Report #' + escapeHtml(String(r.id || '')) + ' | Reporter: ' + escapeHtml(String(r.reporter_steamid64 || 'anonymous')) + '</span>' +
+              '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn" data-review-id="' + escapeHtml(String(r.id || '')) + '" data-review-action="approved" style="padding:4px 10px;font-size:11px;">Approve</button>' +
+              '<button type="button" class="btn" data-review-id="' + escapeHtml(String(r.id || '')) + '" data-review-action="rejected" style="padding:4px 10px;font-size:11px;">Reject</button>' +
+              '</div></div></div>'
+            );
+          }).join('');
+        } catch (err) {
+          listEl.innerHTML = '<div style="font-size:12px;color:var(--danger);">Could not load reports (' + escapeHtml(err.message || 'Worker route unavailable') + ').</div>';
+        }
+      }
+      document.addEventListener('click', async function (ev) {
+        const lookupBtn = ev.target && ev.target.closest ? ev.target.closest('[data-queue-lookup]') : null;
+        if (lookupBtn) {
+          const sid = lookupBtn.getAttribute('data-queue-lookup');
+          if (sid) {
+            switchTab('dashboard');
+            const inp = document.getElementById('lookup-input');
+            if (inp) inp.value = sid;
+            if (typeof runLookup === 'function') runLookup(sid);
+          }
+          return;
+        }
+        const revBtn = ev.target && ev.target.closest ? ev.target.closest('[data-review-id]') : null;
+        if (revBtn && isSignedInOwner()) {
+          const rid = revBtn.getAttribute('data-review-id');
+          const action = revBtn.getAttribute('data-review-action');
+          const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+          try {
+            const res = await fetch(base + '/api/admin/reports/review', {
+              method: 'POST',
+              headers: buildReportAuthHeaders(),
+              body: JSON.stringify({ id: rid, status: action })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            toast('Report #' + rid + ' marked ' + action + '.', 'ok');
+            loadReportReviewQueue();
+          } catch (err) {
+            toast('Review failed: ' + (err.message || 'error'), 'danger');
+          }
+        }
+      });
+      const reportFileEl = document.getElementById('report-demo-file');
+      if (reportFileEl) {
+        reportFileEl.addEventListener('change', function () {
+          const infoEl = document.getElementById('report-demo-file-info');
+          if (!infoEl) return;
+          const f = reportFileEl.files && reportFileEl.files[0];
+          if (!f) {
+            infoEl.style.display = 'none';
+            return;
+          }
+          const mb = (f.size / (1024 * 1024)).toFixed(2);
+          infoEl.textContent = f.size > 15 * 1024 * 1024
+            ? 'Selected: ' + f.name + ' (' + mb + ' MB) — over ~15 MB, please upload via Google Drive/Dropbox link instead.'
+            : 'Selected: ' + f.name + ' (' + mb + ' MB)';
+          infoEl.style.display = 'block';
+        });
+      }
+      const reportRefreshBtn = document.getElementById('report-queue-refresh-btn');
+      if (reportRefreshBtn) {
+        reportRefreshBtn.addEventListener('click', loadReportReviewQueue);
+      }
+      const reportForm = document.getElementById('report-submit-form');
+      if (reportForm) {
+        reportForm.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const statusEl = document.getElementById('report-submit-status');
+          const target = (document.getElementById('report-target-input').value || '').trim();
+          const game = document.getElementById('report-game-select').value;
+          const reason = document.getElementById('report-reason-select').value;
+          const notes = (document.getElementById('report-notes-input').value || '').trim();
+          const demoUrl = (document.getElementById('report-demo-url').value || '').trim();
+          const fileInput = document.getElementById('report-demo-file');
+          const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+          if (!target) {
+            toast('Target SteamID64 or Steam profile URL is required.', 'warn');
+            return;
+          }
+          const hasValidUrl = Boolean(demoUrl && isSafeHttpUrl(demoUrl));
+          const hasDemFile = Boolean(file && file.name.toLowerCase().endsWith('.dem'));
+          if (!hasValidUrl && !hasDemFile) {
+            toast('Demo proof is required: provide an https:// demo share link or select a .dem file.', 'danger');
+            if (statusEl) statusEl.textContent = 'Missing required demo proof (.dem file or https:// link).';
+            return;
+          }
+          if (statusEl) statusEl.textContent = 'Submitting report...';
+          const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+          try {
+            const payload = {
+              target: target,
+              game: game,
+              reason: reason,
+              notes: notes,
+              demo_url: hasValidUrl ? demoUrl : '',
+              demo_file_name: file ? file.name : '',
+              demo_file_size: file ? file.size : 0,
+              reporter_steamid64: state.auth && state.auth.steamid64 ? state.auth.steamid64 : ''
+            };
+            const res = await fetch(base + '/api/reports', {
+              method: 'POST',
+              headers: buildReportAuthHeaders(),
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(function () { return {}; });
+            if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+            const rid = data.id || data.report_id || 'submitted';
+            if (statusEl) statusEl.textContent = 'Report submitted! ID: ' + rid;
+            toast('Report submitted (ID: ' + rid + ').', 'ok');
+            reportForm.reset();
+            const infoEl = document.getElementById('report-demo-file-info');
+            if (infoEl) infoEl.style.display = 'none';
+            if (isSignedInOwner()) loadReportReviewQueue();
+          } catch (err) {
+            const msg = err.message || 'Worker route /api/reports not deployed yet';
+            if (statusEl) statusEl.textContent = 'Could not submit report: ' + msg;
+            toast('Report submission failed: ' + msg, 'danger');
+          }
+        });
+      }
+      renderReportReviewVisibility();
+      renderAuthUi();
+          refreshTierFromWorker(state.auth.steamid64);
           if (!silent) toast('Linked Steam account: ' + resolvedName + '.', 'ok');
           return state.auth;
         } catch (err) {
@@ -3316,7 +3391,6 @@ npx wrangler deploy</pre>
           return null;
         }
       }
-
       function parseAuthHash() {
         const hash = window.location.hash || '';
         if (!hash) return;
@@ -3354,12 +3428,85 @@ npx wrangler deploy</pre>
           } catch (e) { /* ignore */ }
         }
       }
-
+      function formatExpiryDate(ts) {
+        try {
+          const d = new Date(Number(ts));
+          if (isNaN(d.getTime())) return '';
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        } catch (e) {
+          return '';
+        }
+      }
+      function renderTierExpiryUi() {
+        const hasAuth = Boolean(state.auth && state.auth.steamid64);
+        const plansWrap = document.getElementById('plans-copy-sid-wrap');
+        const supBtn = document.getElementById('support-copy-sid-btn');
+        if (plansWrap) plansWrap.style.display = hasAuth ? 'block' : 'none';
+        if (supBtn) supBtn.style.display = hasAuth ? 'inline-flex' : 'none';
+        let noticeText = '';
+        if (hasAuth && state.auth.liveTier === 'lifetime') {
+          noticeText = 'Active: Lifetime Supporter — never expires.';
+        } else if (hasAuth && state.auth.pro_expires_at) {
+          const expMs = Number(state.auth.pro_expires_at);
+          const dateStr = formatExpiryDate(expMs);
+          if (Date.now() > expMs || (typeof state.auth.days_remaining === 'number' && state.auth.days_remaining <= 0)) {
+            noticeText = 'Expired — reverted to Free.';
+          } else {
+            const days = typeof state.auth.days_remaining === 'number'
+              ? state.auth.days_remaining
+              : Math.max(1, Math.ceil((expMs - Date.now()) / 86400000));
+            noticeText = 'Pro expires ' + dateStr + ' (' + days + (days === 1 ? ' day' : ' days') + ' remaining).';
+          }
+        }
+        ['plans-expiry-notice', 'support-expiry-notice'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = noticeText;
+          el.style.display = noticeText ? 'block' : 'none';
+        });
+      }
+      async function refreshTierFromWorker(steamid64) {
+        const sid = String(steamid64 || (state.auth && state.auth.steamid64) || '').trim();
+        if (!sid) return;
+        const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
+        try {
+          const res = await fetch(base + '/api/tier?steamid=' + encodeURIComponent(sid), {
+            method: 'GET',
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !state.auth || state.auth.steamid64 !== sid) return;
+          state.auth.liveTier = data.tier || 'free';
+          state.auth.pro_expires_at = data.pro_expires_at || null;
+          state.auth.days_remaining = typeof data.days_remaining === 'number' ? data.days_remaining : null;
+          saveJson(STORAGE_KEYS.auth, state.auth);
+          renderTierExpiryUi();
+        if (typeof renderReportReviewVisibility === 'function') renderReportReviewVisibility();
+        } catch (err) {
+          /* ignore if Worker /api/tier not deployed yet */
+        }
+      }
+      document.addEventListener('click', function (ev) {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-auth-sid]') : null;
+        if (!btn) return;
+        const sid = state.auth && state.auth.steamid64 ? String(state.auth.steamid64) : '';
+        if (!sid) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sid).then(function () {
+            toast('Copied SteamID64: ' + sid, 'ok');
+          }).catch(function () {
+            toast('SteamID64: ' + sid, 'info');
+          });
+        } else {
+          toast('SteamID64: ' + sid, 'info');
+        }
+      });
       function renderAuthUi() {
+        renderTierExpiryUi();
         const navSlot = document.getElementById('nav-auth-slot');
         const settingsBody = document.getElementById('settings-auth-body');
         const badge = document.getElementById('auth-status-badge');
-
         if (state.auth && state.auth.steamid64) {
           const av = isSafeHttpUrl(state.auth.avatar)
             ? state.auth.avatar
@@ -3482,14 +3629,12 @@ npx wrangler deploy</pre>
           }
         }
       }
-
       function setTier(tier) {
         state.config.tier = tier;
         saveJson(STORAGE_KEYS.config, state.config);
         applyConfig();
         renderPlayerList();
       }
-
       /* ===================================================================
          WIRE ALL EVENTS
          =================================================================== */
@@ -3506,13 +3651,11 @@ npx wrangler deploy</pre>
             switchTab(el.getAttribute('data-go-tab'));
           });
         });
-
         // Lookup form
         document.getElementById('lookup-form').addEventListener('submit', function (ev) {
           ev.preventDefault();
           performLookup(document.getElementById('lookup-input').value);
         });
-
         // Quick Samples
         document.querySelectorAll('[data-sample]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -3525,7 +3668,6 @@ npx wrangler deploy</pre>
             renderDashboard();
           });
         });
-
         // Game mode toggle
         document.querySelectorAll('#game-mode-group .seg-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -3534,7 +3676,6 @@ npx wrangler deploy</pre>
             renderDashboard();
           });
         });
-
         // Converter
         document.getElementById('conv-run-btn').addEventListener('click', function () {
           renderConverter(document.getElementById('conv-input').value);
@@ -3550,14 +3691,12 @@ npx wrangler deploy</pre>
           if (!btn) return;
           copyText(btn.getAttribute('data-copy-id'), btn.getAttribute('data-copy-lbl'));
         });
-
         // Copy buttons in docs & desktop app
         document.querySelectorAll('[data-copy]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             copyText(btn.getAttribute('data-copy'), 'Command');
           });
         });
-
         // Player List controls
         document.getElementById('add-player-btn').addEventListener('click', function () {
           if (state.config.tier === 'free' && state.playerList.length >= FREE_TIER_CAP) {
@@ -3566,7 +3705,6 @@ npx wrangler deploy</pre>
           }
           openPlayerModal(null);
         });
-
         document.querySelectorAll('#list-filter-group .seg-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.listFilter = btn.getAttribute('data-filter');
@@ -3575,12 +3713,10 @@ npx wrangler deploy</pre>
             renderPlayerList();
           });
         });
-
         document.getElementById('list-search').addEventListener('input', function (ev) {
           state.listSearch = ev.target.value;
           renderPlayerList();
         });
-
         document.getElementById('import-json-btn').addEventListener('click', function () {
           document.getElementById('import-json-file').click();
         });
@@ -3597,7 +3733,6 @@ npx wrangler deploy</pre>
           renderDashboard();
           toast('Restored Demo Player List entries.', 'ok');
         });
-
         // Player Modal
         document.getElementById('player-modal-close').addEventListener('click', closePlayerModal);
         document.getElementById('player-modal-cancel').addEventListener('click', closePlayerModal);
@@ -3641,7 +3776,6 @@ npx wrangler deploy</pre>
           renderPlayerList();
           renderDashboard();
         });
-
         // Desktop Release URL inline edit
         document.getElementById('desktop-url-save-btn').addEventListener('click', function () {
           const val = document.getElementById('desktop-url-inline').value.trim();
@@ -3654,7 +3788,6 @@ npx wrangler deploy</pre>
           applyConfig();
           toast('Desktop release URL updated.', 'ok');
         });
-
         // Plans Tier Switcher
         document.querySelectorAll('#tier-switcher-group .seg-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -3669,7 +3802,6 @@ npx wrangler deploy</pre>
             toast('Preview tier set to ' + t + '.', 'ok');
           });
         });
-
         // Theme Dropdown Picker
         document.getElementById('pref-theme-select').addEventListener('change', function (ev) {
           state.config.theme = ev.target.value;
@@ -3677,7 +3809,6 @@ npx wrangler deploy</pre>
           applyConfig();
           toast('Theme updated.', 'ok');
         });
-
         // Preferences
         document.getElementById('pref-default-game').addEventListener('change', function (ev) {
           state.config.defaultGame = ev.target.value;
@@ -3707,7 +3838,6 @@ npx wrangler deploy</pre>
           renderDashboard();
           toast('Preferences reset to defaults.', 'ok');
         });
-
         // Connections
         document.getElementById('save-connections-btn').addEventListener('click', function () {
           state.config.workerUrl = normalizeBaseUrl(document.getElementById('conn-worker-url').value, DEFAULT_CONFIG.workerUrl);
@@ -3733,7 +3863,6 @@ npx wrangler deploy</pre>
           checkWorkerHealth(true);
         });
       }
-
       /* ===================================================================
          INIT
          =================================================================== */
@@ -3754,7 +3883,6 @@ npx wrangler deploy</pre>
         }
         return '';
       }
-
       function init() {
         parseAuthHash();
         applyConfig();
@@ -3807,7 +3935,6 @@ npx wrangler deploy</pre>
           performLookup(autoQuery);
         }
       }
-
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
       } else {
@@ -3817,3 +3944,4 @@ npx wrangler deploy</pre>
   </script>
 </body>
 </html>
+Displaying index.html.
