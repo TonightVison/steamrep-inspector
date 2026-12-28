@@ -1,5 +1,4 @@
 
-version.json
 
 100%
 {
@@ -7,4 +6,3 @@ version.json
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
   "notes": "v1.9.3: Urgent startup bugfix resolving NameError ('top_bar' -> 'nav_row') on the Music Overlay Lock button in _build_ui. Verified zero undefined names across the entire script via static symtable audit. All v1.9.2 features preserved."
 }
-Displaying version.json.
