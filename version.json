@@ -1,8 +1,5 @@
-
-
-100%
 {
-  "version": "1.9.3",
+  "version": "1.9.6",
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
-  "notes": "v1.9.3: Urgent startup bugfix resolving NameError ('top_bar' -> 'nav_row') on the Music Overlay Lock button in _build_ui. Verified zero undefined names across the entire script via static symtable audit. All v1.9.2 features preserved."
+  "notes": "v1.9.6: Fixed players disappearing after load by preventing partial/split console.log flushes from wiping an active lobby, caching unassigned_card expand/collapse state to stop CTkFrame height thrashing on every refresh, and adding per-row & footer error guards inside _refresh_lobby_cards."
 }
