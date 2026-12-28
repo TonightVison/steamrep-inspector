@@ -1,5 +1,5 @@
 {
-  "version": "1.8.2",
+  "version": "1.8.3",
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
-  "notes": "v1.8.2: Pre-loads all 6 verified TF2BD banlist feeds by default for fresh installs (with URL-normalized deduplication for existing configs)."
+  "notes": "v1.8.3: Added cheater-detected demo recording alert & Copy Demo Cmd, automatic Match Demo Finder (+/-60 min window, DS-Enable sidecars & console.log hints, Open Folder highlight, Copy Path), TF2 auto-demo guide (ds_enable 2 / ds_autodelete 0), and safe Clear Demos button with confirmation dialog and locked-file skipping."
 }
