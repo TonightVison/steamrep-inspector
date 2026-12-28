@@ -1,5 +1,5 @@
 {
-  "version": "1.9.6",
+  "version": "1.9.7",
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
-  "notes": "v1.9.6: Fixed players disappearing after load by preventing partial/split console.log flushes from wiping an active lobby, caching unassigned_card expand/collapse state to stop CTkFrame height thrashing on every refresh, and adding per-row & footer error guards inside _refresh_lobby_cards."
+  "notes": "v1.9.7: Fixed UnboundLocalError ('right_a' referenced before assignment in _build_lobby_page). Verified by executing _build_ui() and all 4 tabs in a mock CustomTkinter harness + full symtable audit (0 errors). All v1.9.6 features preserved."
 }
