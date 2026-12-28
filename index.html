@@ -1,4 +1,7 @@
 
+index.html
+
+
 
 <!DOCTYPE html>
 <html lang="en" data-theme="slate-indigo" data-density="comfortable">
@@ -3398,13 +3401,18 @@ npx wrangler deploy</pre>
             const demoHtml = isSafeHttpUrl(r.demo_url)
               ? '<a href="' + escapeHtml(r.demo_url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm">View Demo</a>'
               : '<span class="badge">' + escapeHtml(r.demo_file_name || 'Demo attached') + '</span>';
-            const prioBadge = r.priority ? '<span class="badge badge-accent">PRIORITY</span>' : '';
+            const pTier = String(r.priority_tier || (r.priority ? 'pro' : 'free')).toLowerCase();
+            const prioBadge = pTier === 'lifetime'
+              ? '<span class="badge badge-accent">PRIORITY (LIFETIME)</span>'
+              : pTier === 'pro'
+                ? '<span class="badge badge-accent">PRIORITY (PRO)</span>'
+                : '';
             const st = String(r.status || 'pending').toLowerCase();
             const statusClass = st === 'approved' ? 'badge-ok' : (st === 'denied' || st === 'rejected') ? 'badge-danger' : 'badge-warn';
             const submitted = r.created_at ? new Date(Number(r.created_at)).toLocaleString() : 'Unknown';
             const modNoteVal = escapeHtml(String(r.review_note || ''));
             return (
-              '<div class="card-elevated" style="display:flex;flex-direction:column;gap:8px;padding:12px;">' +
+              '<div class="card-elevated" data-report-card="' + rid + '" style="display:flex;flex-direction:column;gap:8px;padding:12px;">' +
               '<div class="row-between" style="flex-wrap:wrap;gap:8px;">' +
               '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
               tAvatar +
@@ -3413,7 +3421,7 @@ npx wrangler deploy</pre>
               '<button type="button" class="mono" data-queue-lookup="' + sid + '" style="background:none;border:none;color:var(--accent-hover);cursor:pointer;font-size:11px;padding:0;text-align:left;">' + sid + '</button>' +
               '</div>' +
               '<span class="badge">' + escapeHtml(r.game || 'TF2') + '</span>' +
-              '<span class="badge ' + statusClass + '">' + escapeHtml(st.toUpperCase()) + '</span>' +
+              '<span class="badge ' + statusClass + '" data-report-status-badge="' + rid + '">' + escapeHtml(st.toUpperCase()) + '</span>' +
               prioBadge +
               '</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -3423,7 +3431,7 @@ npx wrangler deploy</pre>
               '<div style="font-size:12.5px;color:var(--text-primary);"><strong>' + escapeHtml(r.reason || '') + '</strong>' + (r.notes ? ' — ' + escapeHtml(r.notes) : '') + '</div>' +
               '<div style="font-size:11px;color:var(--text-muted);">Report #' + rid + ' | Reporter: ' + escapeHtml(String(r.reporter_steamid64 || 'anonymous')) + ' | Submitted: ' + escapeHtml(submitted) + '</div>' +
               '<div class="row" style="flex-wrap:wrap;gap:8px;align-items:center;">' +
-              '<input type="text" class="input" data-review-note-for="' + rid + '" value="' + modNoteVal + '" placeholder="Optional moderator note..." style="flex:1;min-width:180px;padding:6px 10px;font-size:12px;" />' +
+              '<input type="text" class="input" data-review-note-for="' + rid + '" value="' + modNoteVal + '" placeholder="Moderator comment / why (sent to Discord)..." style="flex:1;min-width:180px;padding:6px 10px;font-size:12px;" />' +
               '<button type="button" class="btn btn-primary btn-sm" data-review-id="' + rid + '" data-review-action="approved">Approve (Flag Account)</button>' +
               '<button type="button" class="btn btn-sm" data-review-id="' + rid + '" data-review-action="denied">Deny</button>' +
               '</div></div>'
@@ -3452,18 +3460,32 @@ npx wrangler deploy</pre>
           const base = normalizeBaseUrl(state.config.workerUrl, DEFAULT_CONFIG.workerUrl);
           const noteInp = document.querySelector('[data-review-note-for="' + rid + '"]');
           const noteVal = noteInp ? noteInp.value.trim() : '';
+          const cardEl = document.querySelector('[data-report-card="' + rid + '"]');
+          const cardBtns = cardEl ? Array.prototype.slice.call(cardEl.querySelectorAll('[data-review-id]')) : [revBtn];
+          cardBtns.forEach(function (b) { b.disabled = true; });
           try {
             const res = await fetch(base + '/api/admin/reports/review', {
               method: 'POST',
               headers: buildReportAuthHeaders(),
-              body: JSON.stringify({ id: rid, status: action, note: noteVal })
+              body: JSON.stringify({ id: rid, report_id: rid, action: action, status: action, note: noteVal, review_note: noteVal })
             });
             const data = await res.json().catch(function () { return {}; });
             if (!res.ok) throw new Error((data.error || ('HTTP ' + res.status)) + (data.reason ? ' [' + data.reason + ']' : ''));
-            toast('Report #' + rid + ' marked ' + action + (action === 'approved' ? ' (account flagged).' : '.'), 'ok');
-            loadReportReviewQueue();
+            const nextStatus = String((data.report && data.report.status) || action || '').toLowerCase();
+            const badgeEl = document.querySelector('[data-report-status-badge="' + rid + '"]');
+            if (badgeEl && nextStatus) {
+              badgeEl.textContent = nextStatus.toUpperCase();
+              badgeEl.className = 'badge ' + (nextStatus === 'approved' ? 'badge-ok' : nextStatus === 'denied' ? 'badge-danger' : 'badge-warn');
+            }
+            if (noteInp && data.report && typeof data.report.review_note === 'string') {
+              noteInp.value = data.report.review_note;
+            }
+            const discordMsg = data.discord_notified ? ' Discord notified.' : '';
+            toast('Report #' + rid + ' marked ' + nextStatus + (nextStatus === 'approved' ? ' (account flagged).' : '.') + discordMsg, 'ok');
           } catch (err) {
             toast('Review failed: ' + (err.message || 'error'), 'danger');
+          } finally {
+            cardBtns.forEach(function (b) { b.disabled = false; });
           }
         }
       });
@@ -4691,3 +4713,4 @@ npx wrangler deploy</pre>
 </script>
 </body>
 </html>
+Displaying index.html.
