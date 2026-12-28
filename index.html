@@ -1,5 +1,4 @@
 
-index.html
 
 
 
@@ -1642,9 +1641,13 @@ index.html
             <div class="row-between" style="flex-wrap:wrap;gap:8px;margin-bottom:12px;">
               <div>
                 <h2 style="margin:0;font-size:16px;font-weight:700;">Report Review Queue</h2>
-                <p class="card-subtitle">Pending and recent player submissions awaiting moderation.</p>
+                <p class="card-subtitle">Pending player submissions awaiting moderation.</p>
               </div>
-              <button class="btn" id="report-queue-refresh-btn" type="button">Refresh Queue</button>
+              <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-primary btn-sm" id="report-tab-pending" type="button">Pending Only (0)</button>
+                <button class="btn btn-sm" id="report-tab-history" type="button">Reviewed History (0)</button>
+                <button class="btn btn-sm" id="report-queue-refresh-btn" type="button">Refresh Queue</button>
+              </div>
             </div>
             <div id="report-queue-list" style="display:flex;flex-direction:column;gap:10px;">
               <div style="font-size:12px;color:var(--text-muted);">Loading reports...</div>
@@ -3373,6 +3376,86 @@ npx wrangler deploy</pre>
         }
         return h;
       }
+      window.__reportQueueMode = 'pending';
+      window.__reportQueueItems = [];
+      function isReportPending(r) {
+        const st = String((r && r.status) || 'pending').trim().toLowerCase();
+        return st !== 'approved' && st !== 'denied' && st !== 'rejected' && st !== 'declined';
+      }
+      function renderReportQueueView() {
+        const listEl = document.getElementById('report-queue-list');
+        if (!listEl) return;
+        const allItems = Array.isArray(window.__reportQueueItems) ? window.__reportQueueItems : [];
+        const pendingItems = allItems.filter(isReportPending);
+        const historyItems = allItems.filter(function (r) { return !isReportPending(r); });
+        const approvedCount = historyItems.filter(function (r) { return String(r.status || '').toLowerCase() === 'approved'; }).length;
+        const deniedCount = historyItems.length - approvedCount;
+        const tabPending = document.getElementById('report-tab-pending');
+        const tabHistory = document.getElementById('report-tab-history');
+        const mode = window.__reportQueueMode === 'history' ? 'history' : 'pending';
+        if (tabPending) {
+          tabPending.textContent = 'Pending Only (' + pendingItems.length + ')';
+          tabPending.className = mode === 'pending' ? 'btn btn-primary btn-sm' : 'btn btn-sm';
+        }
+        if (tabHistory) {
+          tabHistory.textContent = 'Reviewed History (' + historyItems.length + (historyItems.length ? ': ' + approvedCount + 'A/' + deniedCount + 'D' : '') + ')';
+          tabHistory.className = mode === 'history' ? 'btn btn-primary btn-sm' : 'btn btn-sm';
+        }
+        const visible = mode === 'history' ? historyItems : pendingItems;
+        if (!visible.length) {
+          listEl.innerHTML = mode === 'history'
+            ? '<div style="font-size:12px;color:var(--text-muted);">No reviewed reports yet.</div>'
+            : '<div style="font-size:12px;color:var(--text-muted);">Queue is clear — no pending reports.</div>';
+          return;
+        }
+        listEl.innerHTML = visible.map(function (r) {
+          const rid = escapeHtml(String(r.id || ''));
+          const sidRaw = String(r.target_steamid64 || '');
+          const sid = escapeHtml(sidRaw);
+          const tName = escapeHtml(String(r.target_personaname || ('Steam_' + sidRaw.slice(-4))));
+          const tAvatar = isSafeHttpUrl(r.target_avatar)
+            ? '<img src="' + escapeHtml(r.target_avatar) + '" alt="" width="32" height="32" style="border-radius:6px;object-fit:cover;flex-shrink:0;" loading="lazy" />'
+            : '<div style="width:32px;height:32px;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--border-subtle);flex-shrink:0;"></div>';
+          const demoHtml = isSafeHttpUrl(r.demo_url)
+            ? '<a href="' + escapeHtml(r.demo_url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm">View Demo</a>'
+            : '<span class="badge">' + escapeHtml(r.demo_file_name || 'Demo attached') + '</span>';
+          const pTier = String(r.priority_tier || (r.priority ? 'pro' : 'free')).toLowerCase();
+          const prioBadge = pTier === 'lifetime'
+            ? '<span class="badge badge-accent">PRIORITY (LIFETIME)</span>'
+            : pTier === 'pro'
+              ? '<span class="badge badge-accent">PRIORITY (PRO)</span>'
+              : '';
+          const st = String(r.status || 'pending').toLowerCase();
+          const statusClass = st === 'approved' ? 'badge-ok' : (st === 'denied' || st === 'rejected' || st === 'declined') ? 'badge-danger' : 'badge-warn';
+          const submitted = r.created_at ? new Date(Number(r.created_at)).toLocaleString() : 'Unknown';
+          const modNoteVal = escapeHtml(String(r.review_note || ''));
+          return (
+            '<div class="card-elevated" data-report-card="' + rid + '" style="display:flex;flex-direction:column;gap:8px;padding:12px;">' +
+            '<div class="row-between" style="flex-wrap:wrap;gap:8px;">' +
+            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            tAvatar +
+            '<div style="display:flex;flex-direction:column;line-height:1.25;">' +
+            '<a href="https://steamcommunity.com/profiles/' + sid + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:var(--text-primary);text-decoration:none;">' + tName + '</a>' +
+            '<button type="button" class="mono" data-queue-lookup="' + sid + '" style="background:none;border:none;color:var(--accent-hover);cursor:pointer;font-size:11px;padding:0;text-align:left;">' + sid + '</button>' +
+            '</div>' +
+            '<span class="badge">' + escapeHtml(r.game || 'TF2') + '</span>' +
+            '<span class="badge ' + statusClass + '" data-report-status-badge="' + rid + '">' + escapeHtml(st.toUpperCase()) + '</span>' +
+            prioBadge +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<a class="btn btn-sm" href="https://steamhistory.net/id/' + sid + '" target="_blank" rel="noopener noreferrer">SteamHistory</a>' +
+            demoHtml +
+            '</div></div>' +
+            '<div style="font-size:12.5px;color:var(--text-primary);"><strong>' + escapeHtml(r.reason || '') + '</strong>' + (r.notes ? ' — ' + escapeHtml(r.notes) : '') + '</div>' +
+            '<div style="font-size:11px;color:var(--text-muted);">Report #' + rid + ' | Reporter: ' + escapeHtml(String(r.reporter_steamid64 || 'anonymous')) + ' | Submitted: ' + escapeHtml(submitted) + '</div>' +
+            '<div class="row" style="flex-wrap:wrap;gap:8px;align-items:center;">' +
+            '<input type="text" class="input" data-review-note-for="' + rid + '" value="' + modNoteVal + '" placeholder="Moderator comment / why (sent to Discord)..." style="flex:1;min-width:180px;padding:6px 10px;font-size:12px;" />' +
+            '<button type="button" class="btn btn-primary btn-sm" data-review-id="' + rid + '" data-review-action="approved">Approve (Flag Account)</button>' +
+            '<button type="button" class="btn btn-sm" data-review-id="' + rid + '" data-review-action="denied">Deny</button>' +
+            '</div></div>'
+          );
+        }).join('');
+      }
       async function loadReportReviewQueue() {
         const listEl = document.getElementById('report-queue-list');
         if (!listEl || !isSignedInOwner()) return;
@@ -3385,61 +3468,25 @@ npx wrangler deploy</pre>
           });
           const data = await res.json().catch(function () { return {}; });
           if (!res.ok) throw new Error((data.error || ('HTTP ' + res.status)) + (data.reason ? ' [' + data.reason + ']' : ''));
-          const items = Array.isArray(data.reports) ? data.reports : [];
-          if (!items.length) {
-            listEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No reports in the queue.</div>';
-            return;
-          }
-          listEl.innerHTML = items.map(function (r) {
-            const rid = escapeHtml(String(r.id || ''));
-            const sidRaw = String(r.target_steamid64 || '');
-            const sid = escapeHtml(sidRaw);
-            const tName = escapeHtml(String(r.target_personaname || ('Steam_' + sidRaw.slice(-4))));
-            const tAvatar = isSafeHttpUrl(r.target_avatar)
-              ? '<img src="' + escapeHtml(r.target_avatar) + '" alt="" width="32" height="32" style="border-radius:6px;object-fit:cover;flex-shrink:0;" loading="lazy" />'
-              : '<div style="width:32px;height:32px;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--border-subtle);flex-shrink:0;"></div>';
-            const demoHtml = isSafeHttpUrl(r.demo_url)
-              ? '<a href="' + escapeHtml(r.demo_url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm">View Demo</a>'
-              : '<span class="badge">' + escapeHtml(r.demo_file_name || 'Demo attached') + '</span>';
-            const pTier = String(r.priority_tier || (r.priority ? 'pro' : 'free')).toLowerCase();
-            const prioBadge = pTier === 'lifetime'
-              ? '<span class="badge badge-accent">PRIORITY (LIFETIME)</span>'
-              : pTier === 'pro'
-                ? '<span class="badge badge-accent">PRIORITY (PRO)</span>'
-                : '';
-            const st = String(r.status || 'pending').toLowerCase();
-            const statusClass = st === 'approved' ? 'badge-ok' : (st === 'denied' || st === 'rejected') ? 'badge-danger' : 'badge-warn';
-            const submitted = r.created_at ? new Date(Number(r.created_at)).toLocaleString() : 'Unknown';
-            const modNoteVal = escapeHtml(String(r.review_note || ''));
-            return (
-              '<div class="card-elevated" data-report-card="' + rid + '" style="display:flex;flex-direction:column;gap:8px;padding:12px;">' +
-              '<div class="row-between" style="flex-wrap:wrap;gap:8px;">' +
-              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-              tAvatar +
-              '<div style="display:flex;flex-direction:column;line-height:1.25;">' +
-              '<a href="https://steamcommunity.com/profiles/' + sid + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:var(--text-primary);text-decoration:none;">' + tName + '</a>' +
-              '<button type="button" class="mono" data-queue-lookup="' + sid + '" style="background:none;border:none;color:var(--accent-hover);cursor:pointer;font-size:11px;padding:0;text-align:left;">' + sid + '</button>' +
-              '</div>' +
-              '<span class="badge">' + escapeHtml(r.game || 'TF2') + '</span>' +
-              '<span class="badge ' + statusClass + '" data-report-status-badge="' + rid + '">' + escapeHtml(st.toUpperCase()) + '</span>' +
-              prioBadge +
-              '</div>' +
-              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-              '<a class="btn btn-sm" href="https://steamhistory.net/id/' + sid + '" target="_blank" rel="noopener noreferrer">SteamHistory</a>' +
-              demoHtml +
-              '</div></div>' +
-              '<div style="font-size:12.5px;color:var(--text-primary);"><strong>' + escapeHtml(r.reason || '') + '</strong>' + (r.notes ? ' — ' + escapeHtml(r.notes) : '') + '</div>' +
-              '<div style="font-size:11px;color:var(--text-muted);">Report #' + rid + ' | Reporter: ' + escapeHtml(String(r.reporter_steamid64 || 'anonymous')) + ' | Submitted: ' + escapeHtml(submitted) + '</div>' +
-              '<div class="row" style="flex-wrap:wrap;gap:8px;align-items:center;">' +
-              '<input type="text" class="input" data-review-note-for="' + rid + '" value="' + modNoteVal + '" placeholder="Moderator comment / why (sent to Discord)..." style="flex:1;min-width:180px;padding:6px 10px;font-size:12px;" />' +
-              '<button type="button" class="btn btn-primary btn-sm" data-review-id="' + rid + '" data-review-action="approved">Approve (Flag Account)</button>' +
-              '<button type="button" class="btn btn-sm" data-review-id="' + rid + '" data-review-action="denied">Deny</button>' +
-              '</div></div>'
-            );
-          }).join('');
+          window.__reportQueueItems = Array.isArray(data.reports) ? data.reports : [];
+          renderReportQueueView();
         } catch (err) {
           listEl.innerHTML = '<div style="font-size:12px;color:var(--danger);">Could not load reports (' + escapeHtml(err.message || 'Worker route unavailable') + ').</div>';
         }
+      }
+      const reportTabPendingBtn = document.getElementById('report-tab-pending');
+      if (reportTabPendingBtn) {
+        reportTabPendingBtn.addEventListener('click', function () {
+          window.__reportQueueMode = 'pending';
+          renderReportQueueView();
+        });
+      }
+      const reportTabHistoryBtn = document.getElementById('report-tab-history');
+      if (reportTabHistoryBtn) {
+        reportTabHistoryBtn.addEventListener('click', function () {
+          window.__reportQueueMode = 'history';
+          renderReportQueueView();
+        });
       }
       document.addEventListener('click', async function (ev) {
         const lookupBtn = ev.target && ev.target.closest ? ev.target.closest('[data-queue-lookup]') : null;
@@ -3472,24 +3519,27 @@ npx wrangler deploy</pre>
             const data = await res.json().catch(function () { return {}; });
             if (!res.ok) throw new Error((data.error || ('HTTP ' + res.status)) + (data.reason ? ' [' + data.reason + ']' : ''));
             const nextStatus = String((data.report && data.report.status) || action || '').toLowerCase();
-            const badgeEl = document.querySelector('[data-report-status-badge="' + rid + '"]');
-            if (badgeEl && nextStatus) {
-              badgeEl.textContent = nextStatus.toUpperCase();
-              badgeEl.className = 'badge ' + (nextStatus === 'approved' ? 'badge-ok' : nextStatus === 'denied' ? 'badge-danger' : 'badge-warn');
-            }
-            if (noteInp && data.report && typeof data.report.review_note === 'string') {
-              noteInp.value = data.report.review_note;
-            }
+            const updatedNote = (data.report && typeof data.report.review_note === 'string') ? data.report.review_note : noteVal;
+            const list = Array.isArray(window.__reportQueueItems) ? window.__reportQueueItems : [];
+            let found = false;
+            window.__reportQueueItems = list.map(function (item) {
+              if (String(item.id || '') === String(rid)) {
+                found = true;
+                return Object.assign({}, item, data.report || {}, { status: nextStatus, review_note: updatedNote });
+              }
+              return item;
+            });
+            if (!found && data.report) window.__reportQueueItems.unshift(data.report);
+            renderReportQueueView();
             const discordMsg = data.discord_notified ? ' Discord notified.' : '';
             toast('Report #' + rid + ' marked ' + nextStatus + (nextStatus === 'approved' ? ' (account flagged).' : '.') + discordMsg, 'ok');
           } catch (err) {
             toast('Review failed: ' + (err.message || 'error'), 'danger');
-          } finally {
             cardBtns.forEach(function (b) { b.disabled = false; });
           }
         }
       });
-      const reportFileEl = document.getElementById('report-demo-file');
+            const reportFileEl = document.getElementById('report-demo-file');
       if (reportFileEl) {
         reportFileEl.addEventListener('change', function () {
           const infoEl = document.getElementById('report-demo-file-info');
@@ -4713,4 +4763,3 @@ npx wrangler deploy</pre>
 </script>
 </body>
 </html>
-Displaying index.html.
