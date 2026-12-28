@@ -1,7 +1,6 @@
 
 
 
-
 <!DOCTYPE html>
 <html lang="en" data-theme="slate-indigo" data-density="comfortable">
 <head>
@@ -1383,7 +1382,7 @@
               </div>
               <a class="btn btn-primary" id="desktop-download-link" href="https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe" target="_blank" rel="noopener noreferrer">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download SteamCheck Live (v1.8.2)
+                Download SteamCheck Live (v1.8.4)
               </a>
             </div>
             <p style="font-size:12px;color:var(--text-secondary);margin:10px 0 0;">Windows SmartScreen may show &quot;More info -&gt; Run anyway&quot; on first launch because the exe is not code-signed. <a href="https://github.com/TonightVison/steamrep-inspector/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hover);">View GitHub Releases</a></p>
@@ -4097,6 +4096,32 @@ npx wrangler deploy</pre>
       /* ===================================================================
          INIT
          =================================================================== */
+      function extractReportPrefillParams() {
+        try {
+          const searchParams = new URLSearchParams(window.location.search || '');
+          const hash = window.location.hash || '';
+          const qIdx = hash.indexOf('?');
+          const hashParams = qIdx !== -1 ? new URLSearchParams(hash.slice(qIdx + 1)) : new URLSearchParams('');
+          const rawTab = String(searchParams.get('tab') || hashParams.get('tab') || '').trim().toLowerCase();
+          if (rawTab !== 'report' && rawTab !== 'report-cheater') return null;
+          const rawSid = String(searchParams.get('steamid') || searchParams.get('steamid64') || hashParams.get('steamid') || hashParams.get('steamid64') || '').trim();
+          let safeTarget = '';
+          if (/^7656119\d{10}$/.test(rawSid)) {
+            safeTarget = rawSid;
+          } else if (/^https:\/\/steamcommunity\.com\/(profiles|id)\/[A-Za-z0-9._-]+\/?$/i.test(rawSid)) {
+            safeTarget = rawSid;
+          } else if (rawSid && typeof convertSteamId === 'function') {
+            const conv = convertSteamId(rawSid);
+            if (conv && conv.steamid64) safeTarget = conv.steamid64;
+          }
+          const rawGame = String(searchParams.get('game') || hashParams.get('game') || '').trim().toLowerCase();
+          const game = rawGame === 'cs2' ? 'CS2' : (rawGame === 'tf2' ? 'TF2' : '');
+          return { tab: 'report', target: safeTarget, game: game };
+        } catch (err) {
+          console.warn('[SteamRep Inspector] report prefill parse error:', err);
+          return null;
+        }
+      }
       function extractAutoLookupParam() {
         try {
           const searchParams = new URLSearchParams(window.location.search || '');
@@ -4120,6 +4145,15 @@ npx wrangler deploy</pre>
         renderAuthUi();
         if (state.auth && state.auth.steamid64 && !state.auth.banLabel) {
           enrichAuthFromWorker(state.auth.steamid64, true);
+        }
+        const reportPrefill = extractReportPrefillParams();
+        if (reportPrefill) {
+          switchTab('report');
+          const rTargetEl = document.getElementById('report-target-input');
+          if (rTargetEl && reportPrefill.target) rTargetEl.value = reportPrefill.target;
+          const rGameEl = document.getElementById('report-game-select');
+          if (rGameEl && reportPrefill.game) rGameEl.value = reportPrefill.game;
+          return;
         }
         const autoQuery = extractAutoLookupParam();
         console.log('[SteamRep Inspector] init:', { href: window.location.href, search: window.location.search, autoQuery: autoQuery });
