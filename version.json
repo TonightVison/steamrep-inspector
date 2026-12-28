@@ -1,5 +1,5 @@
 {
-  "version": "1.8.3",
+  "version": "1.8.8",
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
-  "notes": "v1.8.3: Added cheater-detected demo recording alert & Copy Demo Cmd, automatic Match Demo Finder (+/-60 min window, DS-Enable sidecars & console.log hints, Open Folder highlight, Copy Path), TF2 auto-demo guide (ds_enable 2 / ds_autodelete 0), and safe Clear Demos button with confirmation dialog and locked-file skipping."
+  "notes": "v1.8.8: Added instant Semi / Full UI Mode toggle (top bar button + Settings segmented switch), reorganized Settings into labeled sections (Appearance & Mode, Alerts & Sound, TF2 Setup, Advanced & Backups, Admin Tools), and split alert sounds into 3 optional categories (Friend Joining, Marked Cheater, Flagged by You) with individual Browse/Clear/Test controls."
 }
