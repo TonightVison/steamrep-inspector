@@ -1,5 +1,10 @@
+
+version.json
+
+100%
 {
-  "version": "1.9.2",
+  "version": "1.9.3",
   "exe_url": "https://github.com/TonightVison/steamrep-inspector/releases/latest/download/SteamCheckLive.exe",
-  "notes": "v1.9.2: Fixed bottom action bar clipping so Copy Team Warning / Report / Find Match Demo / Copy Demo Cmd / Copy Votekick stay pinned and visible at all window sizes, added Copy Team Warning to the top flagged alert banner, demo alert bar, and right-click menu, and summarized raw Leetify dicts cleanly in the inspector strip."
+  "notes": "v1.9.3: Urgent startup bugfix resolving NameError ('top_bar' -> 'nav_row') on the Music Overlay Lock button in _build_ui. Verified zero undefined names across the entire script via static symtable audit. All v1.9.2 features preserved."
 }
+Displaying version.json.
